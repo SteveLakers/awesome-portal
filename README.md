@@ -1,62 +1,64 @@
 # Awesome Portal
 
-A TV that pretends to be a window.
+A head-tracked display that makes any large screen look like a window.
 
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Drawing of a TV on a wall showing a purple dusk world with a ringed planet. A person stands in front of it, a webcam on the TV tracks their eyes, and the world shifts as their head moves.">
+  <img src="assets/hero.svg" width="100%" alt="Illustration of a large screen on a wall showing a purple dusk world with a ringed planet. A viewer stands in front of it, a webcam on the screen tracks their eyes, and the world shifts as their head moves.">
 </p>
 
-I'm trying to make a regular TV look like a window into another world. A webcam keeps track of where your eyes are, and the 3D scene gets redrawn from that exact spot every frame, so when you walk around, the picture shifts like it would through real glass.
+A webcam follows the viewer's eyes, and the 3D scene is redrawn from that exact position every frame. As the viewer moves, the picture shifts the way it would through real glass, so the screen looks like a window into another world. It works with any large screen, such as a TV or a big monitor.
 
-The picture above is a drawing, not a screenshot. There's nothing to screenshot yet because I'm still planning and there's no code. I'm writing the spec and the tests first, so there's less bug fixing later.
+**Status:** planning stage, no code yet. The spec, design decisions and tests come first. The image above is a concept illustration.
 
-Website: [stevelakers.github.io/awesome-portal](https://stevelakers.github.io/awesome-portal/)
+**Website:** [stevelakers.github.io/awesome-portal](https://stevelakers.github.io/awesome-portal/)
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    A["Webcam on the TV"] --> B["Face tracking finds<br/>the spot between your pupils"]
-    B --> C["3D position of your eyes<br/>(meters from the screen)"]
-    C --> D["Scene gets redrawn<br/>from that spot"]
-    D --> E["TV looks like<br/>a hole in the wall"]
+    A["Webcam on the screen"] --> B["Face tracking finds<br/>the point between the pupils"]
+    B --> C["3D eye position<br/>(meters from the screen)"]
+    C --> D["Scene rendered<br/>from that position"]
+    D --> E["The screen acts<br/>like a window"]
 ```
 
-1. A webcam on top of the TV sees your face. The video stays on the computer and never gets saved.
-2. Face tracking ([MediaPipe](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker)) finds the spot between your pupils.
-3. That spot becomes a 3D position in the room, in meters from the middle of the screen.
-4. [three.js](https://threejs.org/) draws the scene as if the TV were a hole in the wall and you were looking through it from exactly where you're standing. Graphics people call this an off-axis projection.
+1. A webcam on the screen captures the viewer's face. Frames are processed in memory and never saved.
+2. Face tracking ([MediaPipe](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker)) finds the point between the pupils.
+3. That point becomes a 3D eye position in meters, measured from the center of the screen.
+4. [three.js](https://threejs.org/) renders the scene from that eye position through the four corners of the screen (an off-axis projection).
 
-There's no stereo 3D here. Both eyes see the same image, so there are no glasses or headset to wear. The depth comes from motion: when you move, near things and far things slide past each other like they do through a window.
+Both eyes see the same image, so no glasses or headset are needed. Depth comes from motion parallax: as the viewer moves, near and far objects shift against each other, just as they do through a real window.
 
-What can ruin all of this is lag. If the picture trails behind your head even a little, the effect falls apart, so a lot of the planning is about keeping that delay tiny.
+Latency is the main risk. If the image trails behind head movement, the effect breaks down, so much of the planning is about keeping that delay low.
 
-## What it'll do
+## Modes
 
-- **Window** (v1). The TV looks out on some other place, like a forest, a space station, a city at night or an aquarium.
-- **Portal** (v1, the big one). A glowing doorway, round or arched, into another world that opens up as you walk toward it.
-- **Mirror** (v2). Your own room, reflected, with real depth.
-- **Virtual mirror** (v3). Like the mirror, except the person in it is a robot, a cartoon or an older or younger you, copying whatever you do.
+| Mode | Description | Version |
+|---|---|---|
+| Window | Another place behind the screen, framed by its edges: a forest, a space station, a city at night, an aquarium | v1 |
+| Portal | A glowing round or arched opening into another world that can open as the viewer walks up | v1, main focus |
+| Mirror | The room reflected with real depth, shifting like a real mirror as the viewer walks past | v2 |
+| Virtual mirror | The reflected room with an avatar in place of the viewer (a robot, a cartoon, an older or younger self) copying their movements | v3 |
 
-They all use the same tracking and camera math. Only what's on the other side changes.
+All modes share the same tracking and camera math. Only the content behind the glass changes.
 
-## The plan
+## Roadmap
 
-No deadline and no rush. The end goal is a portal on the wall in my room.
+There is no fixed deadline. Each stage starts once the one before it works.
 
-1. Now: planning.
-2. v1: Window and Portal, running in a browser on a MacBook plugged into a normal 4K TV.
+1. Now: planning. The spec, design decisions and tests come before any code.
+2. v1: Window and Portal, running in a browser on a MacBook connected to a large screen.
 3. v2: Mirror.
 4. v3: Virtual mirror.
-5. Someday: a projector that spills the world out onto the wall around the TV.
+5. Later: a projector that extends the scene onto the wall around the screen.
 
-## Ground rules
+## Design rules
 
-- The camera feed stays on the computer. Frames get processed in memory and thrown away. Nothing is recorded or uploaded.
-- The world has to stay put. If it wobbles or lags behind your head, it isn't done.
-- It's for one person at a time (mostly me), walking around at a normal pace.
-- No fancy hardware. A webcam, a computer and a normal 4K TV. I'm not buying a 100-inch micro-LED for this.
+- Camera frames stay on the computer. They are processed in memory and discarded; nothing is recorded or uploaded.
+- The scene must stay locked in place. Visible lag or shake counts as a bug.
+- One viewer at a time, moving at a normal walking pace.
+- No special hardware. A webcam, a computer and any large screen.
 
-## Where the idea comes from
+## Background
 
-Johnny Lee's Wii Remote head-tracking demo from 2007 is where a lot of people first saw this trick. Awesome Portal is the same basic idea, with a plain webcam and face tracking instead of a Wii Remote.
+Head-tracked 3D became widely known through Johnny Lee's 2007 Wii Remote demo. Awesome Portal applies the same idea with an ordinary webcam and face tracking in the browser.
