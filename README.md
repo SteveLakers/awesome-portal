@@ -1,14 +1,14 @@
 # Awesome Portal
 
-A head-tracked display that makes any large screen look like a window.
+Head-tracked 3D for any large screen.
 
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Illustration of a large screen on a wall showing a purple dusk world with a ringed planet. A viewer stands in front of it, a webcam on the screen tracks their eyes, and the world shifts as their head moves.">
+  <img src="assets/hero.svg" width="100%" alt="Illustration of a large screen on a wall showing a landscape with a ringed planet. A viewer stands in front of it, a webcam on the screen tracks their eyes, and the landscape shifts as their head moves.">
 </p>
 
-A webcam follows the viewer's eyes, and the 3D scene is redrawn from that exact position every frame. As the viewer moves, the picture shifts the way it would through real glass, so the screen looks like a window into another world. It works with any large screen, such as a TV or a big monitor.
+A webcam tracks the position of the viewer's eyes, and the 3D scene is rendered from that position every frame. When the viewer moves, the image on the screen changes the same way the view through a window would. Any large screen can be used, such as a TV or a monitor.
 
-**Status:** planning stage, no code yet. The spec, design decisions and tests come first. The image above is a concept illustration.
+**Status:** planning stage, no code yet. The image above is a concept illustration.
 
 **Website:** [stevelakers.github.io/awesome-portal](https://stevelakers.github.io/awesome-portal/)
 
@@ -19,34 +19,36 @@ flowchart LR
     A["Webcam on the screen"] --> B["Face tracking finds<br/>the point between the pupils"]
     B --> C["3D eye position<br/>(meters from the screen)"]
     C --> D["Scene rendered<br/>from that position"]
-    D --> E["The screen acts<br/>like a window"]
+    D --> E["Image shown<br/>on the screen"]
 ```
 
-1. A webcam on the screen captures the viewer's face. Frames are processed in memory and never saved.
+Each frame goes through four steps:
+
+1. The webcam captures the viewer's face. Frames are processed in memory and are not saved.
 2. Face tracking ([MediaPipe](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker)) finds the point between the pupils.
-3. That point becomes a 3D eye position in meters, measured from the center of the screen.
-4. [three.js](https://threejs.org/) renders the scene from that eye position through the four corners of the screen (an off-axis projection).
+3. That point is converted to a 3D eye position, in meters, relative to the center of the screen.
+4. [three.js](https://threejs.org/) renders the scene from the eye position through the four corners of the screen (an off-axis projection).
 
-Both eyes see the same image, so no glasses or headset are needed. Depth comes from motion parallax: as the viewer moves, near and far objects shift against each other, just as they do through a real window.
+Both eyes see the same image, so no glasses or headset are needed. The depth effect comes from motion parallax: near and far objects shift relative to each other as the viewer moves.
 
-Latency is the main risk. If the image trails behind head movement, the effect breaks down, so much of the planning is about keeping that delay low.
+The main technical problem is latency. If the image lags behind the viewer's head, the effect fails, so the plan focuses on keeping the delay low.
 
 ## Modes
 
 | Mode | Description | Version |
 |---|---|---|
-| Window | Another place behind the screen, framed by its edges: a forest, a space station, a city at night, an aquarium | v1 |
-| Portal | A glowing round or arched opening into another world that can open as the viewer walks up | v1, main focus |
-| Mirror | The room reflected with real depth, shifting like a real mirror as the viewer walks past | v2 |
-| Virtual mirror | The reflected room with an avatar in place of the viewer (a robot, a cartoon, an older or younger self) copying their movements | v3 |
+| Window | A 3D scene behind the screen, such as a forest, a space station, a city at night or an aquarium | v1 |
+| Portal | A round or arched opening with a lit edge, showing a 3D scene; it can open when the viewer walks closer | v1, main focus |
+| Mirror | A 3D scan of the room, shown as a reflection | v2 |
+| Virtual mirror | The mirror mode with an avatar in place of the viewer, copying the viewer's movements | v3 |
 
-All modes share the same tracking and camera math. Only the content behind the glass changes.
+All modes use the same tracking and rendering. They differ only in what is shown behind the screen.
 
 ## Roadmap
 
-There is no fixed deadline. Each stage starts once the one before it works.
+No fixed deadline. Each stage starts after the previous one works.
 
-1. Now: planning. The spec, design decisions and tests come before any code.
+1. Now: planning (spec, design decisions and tests, before any code).
 2. v1: Window and Portal, running in a browser on a MacBook connected to a large screen.
 3. v2: Mirror.
 4. v3: Virtual mirror.
@@ -54,11 +56,11 @@ There is no fixed deadline. Each stage starts once the one before it works.
 
 ## Design rules
 
-- Camera frames stay on the computer. They are processed in memory and discarded; nothing is recorded or uploaded.
-- The scene must stay locked in place. Visible lag or shake counts as a bug.
-- One viewer at a time, moving at a normal walking pace.
-- No special hardware. A webcam, a computer and any large screen.
+- Camera frames stay on the computer. They are processed in memory and discarded. Nothing is recorded or uploaded.
+- The scene must stay fixed in place. Visible lag or shake is treated as a bug.
+- One viewer at a time, moving at walking pace.
+- Standard hardware: a webcam, a computer and a large screen such as a TV or a monitor.
 
 ## Background
 
-Head-tracked 3D became widely known through Johnny Lee's 2007 Wii Remote demo. Awesome Portal applies the same idea with an ordinary webcam and face tracking in the browser.
+Head-tracked 3D was popularized by Johnny Lee's 2007 Wii Remote demo. Awesome Portal uses the same idea with a standard webcam and face tracking in the browser.

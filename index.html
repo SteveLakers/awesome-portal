@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Awesome Portal: head-tracked 3D for any large screen</title>
-<meta name="description" content="Awesome Portal is a head-tracked display. A webcam follows the viewer's eyes and the 3D scene is redrawn from that position every frame, so any large screen looks like a window into another world. In planning.">
+<meta name="description" content="Awesome Portal is a head-tracked 3D display. A webcam tracks the viewer's eyes and the scene is rendered from that position every frame, so a large screen acts like a window. Planning stage, no code yet.">
 <meta name="theme-color" content="#070a14">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://stevelakers.github.io/awesome-portal/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Awesome Portal">
 <meta property="og:title" content="Awesome Portal">
-<meta property="og:description" content="A head-tracked display that makes any large screen look like a window into another world.">
+<meta property="og:description" content="Head-tracked 3D for any large screen. A webcam tracks the viewer's eyes and the scene is rendered from that position every frame.">
 <meta property="og:url" content="https://stevelakers.github.io/awesome-portal/">
 <meta property="og:image" content="https://stevelakers.github.io/awesome-portal/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Illustration of a large screen on a wall showing a dusk world with a ringed planet, with a viewer in front of it whose eyes a webcam is tracking.">
+<meta property="og:image:alt" content="Illustration of a large screen on a wall showing a landscape with a ringed planet, with a viewer in front of it whose eyes a webcam is tracking.">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
@@ -136,56 +136,56 @@ footer a{color:var(--muted)}
   <section class="hero" aria-labelledby="title">
     <p class="pill"><i aria-hidden="true"></i>Planning stage, no code yet</p>
     <h1 id="title">Awesome <span class="grad">Portal</span></h1>
-    <p class="tagline">A head-tracked display that makes any large screen look like a window.</p>
-    <p class="lede">A webcam follows the viewer's eyes, and the 3D scene is redrawn from that exact position every frame. As the viewer moves, the picture shifts the way it would through real glass, so the screen looks like a window into another world.</p>
+    <p class="tagline">Head-tracked 3D for any large screen.</p>
+    <p class="lede">A webcam tracks the position of the viewer's eyes, and the 3D scene is rendered from that position every frame. When the viewer moves, the image on the screen changes the same way the view through a window would.</p>
     <figure class="art">
-      <img src="assets/hero.svg" width="1200" height="630" alt="Illustration of a large screen on a wall showing a purple dusk world with a ringed planet. A viewer stands in front of it, a webcam on the screen tracks their eyes, and the world shifts as their head moves.">
+      <img src="assets/hero.svg" width="1200" height="630" alt="Illustration of a large screen on a wall showing a landscape with a ringed planet. A viewer stands in front of it, a webcam on the screen tracks their eyes, and the landscape shifts as their head moves.">
       <figcaption>Concept illustration. There is no working build yet.</figcaption>
     </figure>
   </section>
 
   <section id="how" class="prose" aria-labelledby="how-h">
     <h2 id="how-h">How it works</h2>
-    <p>The technique is well known. The difficult part is making it fast and stable enough to hold up while someone walks around the room. Every frame:</p>
+    <p>Each frame goes through four steps:</p>
     <ol class="how">
-      <li>A webcam on the screen captures the viewer's face. Frames are processed in memory and never saved.</li>
+      <li>The webcam captures the viewer's face. Frames are processed in memory and are not saved.</li>
       <li>Face tracking (MediaPipe) finds the point between the pupils.</li>
-      <li>That point becomes a 3D eye position in meters, measured from the center of the screen.</li>
-      <li>three.js renders the scene from that eye position through the four corners of the screen. This is called an off-axis projection, and it is what makes the screen behave like a window.</li>
+      <li>That point is converted to a 3D eye position, in meters, relative to the center of the screen.</li>
+      <li>three.js renders the scene from the eye position through the four corners of the screen (an off-axis projection).</li>
     </ol>
-    <p>Both eyes see the same image, so no glasses or headset are needed. Depth comes from motion parallax: as the viewer moves, near and far objects shift against each other, just as they do through a real window.</p>
-    <p>Latency is the main risk. If the image trails behind head movement, the effect breaks down, so much of the planning is about keeping that delay low.</p>
+    <p>Both eyes see the same image, so no glasses or headset are needed. The depth effect comes from motion parallax: near and far objects shift relative to each other as the viewer moves.</p>
+    <p>The main technical problem is latency. If the image lags behind the viewer's head, the effect fails, so the plan focuses on keeping the delay low.</p>
   </section>
 
   <section id="modes" aria-labelledby="modes-h">
     <div class="prose">
       <h2 id="modes-h">Modes</h2>
-      <p>All modes share the same tracking and camera math. Only the content behind the glass changes.</p>
+      <p>All modes use the same tracking and rendering. They differ only in what is shown behind the screen.</p>
     </div>
     <div class="grid">
       <article class="card">
         <div class="pic"><svg viewBox="0 0 200 120" aria-hidden="true"><defs><linearGradient id="wSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f2e"/><stop offset=".6" stop-color="#3b1d6e"/><stop offset="1" stop-color="#e0727a"/></linearGradient></defs><rect x="30" y="16" width="140" height="86" rx="7" fill="#04060b" stroke="#2a3349"/><rect x="36" y="22" width="128" height="74" rx="3" fill="url(#wSky)"/><circle cx="136" cy="40" r="9" fill="#ffc29a"/><g fill="#fff"><circle cx="62" cy="34" r=".9"/><circle cx="90" cy="30" r=".8"/><circle cx="112" cy="46" r=".7"/><circle cx="74" cy="50" r=".7"/></g><path d="M36 96V72l18-14 14 10 18-18 20 16 14-8 22 14 22-6v30z" fill="#5a3a8c"/><path d="M36 96V84c20-6 40 2 64-2s44-4 64 0v14z" fill="#160d33"/></svg></div>
         <span class="tag v1">v1</span>
         <h3>Window</h3>
-        <p>Another place behind the screen, framed by its edges: a forest, a space station, a city at night, an aquarium.</p>
+        <p>A 3D scene behind the screen, such as a forest, a space station, a city at night or an aquarium.</p>
       </article>
       <article class="card star">
         <div class="pic"><svg viewBox="0 0 200 120" aria-hidden="true"><defs><radialGradient id="pIn" cx=".5" cy=".6" r=".7"><stop offset="0" stop-color="#3a2290"/><stop offset="1" stop-color="#080b1c"/></radialGradient><linearGradient id="pRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ee7ff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient><filter id="pGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter></defs><path d="M70 104V56a30 30 0 0 1 60 0v48z" fill="url(#pIn)"/><g fill="#fff"><circle cx="88" cy="52" r="1"/><circle cx="110" cy="64" r=".8"/><circle cx="96" cy="80" r="1.1"/><circle cx="118" cy="44" r=".7"/><circle cx="82" cy="90" r=".8"/></g><path d="M70 104V56a30 30 0 0 1 60 0v48" fill="none" stroke="url(#pRim)" stroke-width="8" filter="url(#pGlow)" opacity=".85"/><path d="M70 104V56a30 30 0 0 1 60 0v48" fill="none" stroke="url(#pRim)" stroke-width="2.5"/><path d="M44 104h112" stroke="#2a3349" stroke-width="1.5"/><g fill="#fde68a"><circle cx="140" cy="70" r="1.6" opacity=".9"/><circle cx="148" cy="57" r="1.1" opacity=".7"/><circle cx="58" cy="64" r="1.3" opacity=".8"/></g></svg></div>
         <span class="tag v1">v1</span>
         <h3>Portal</h3>
-        <p>The main focus of v1. A glowing round or arched opening into another world. It can open as the viewer walks up, with sparks, leaves or fish drifting through.</p>
+        <p>Main focus of v1. A round or arched opening with a lit edge, showing a 3D scene. It can open when the viewer walks closer.</p>
       </article>
       <article class="card">
         <div class="pic"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="30" y="16" width="140" height="86" rx="7" fill="#04060b" stroke="#2a3349"/><rect x="36" y="22" width="128" height="74" rx="3" fill="#0f1730"/><rect x="74" y="36" width="52" height="34" fill="#16204a"/><path d="M36 22l38 14M164 22l-38 14M36 96l38-26M164 96l-38-26M88 70l-8 26M112 70l8 26M100 70v26" stroke="#2e3d6b"/><rect x="80" y="41" width="14" height="11" rx="1.5" fill="#2a3a70"/><path d="M114 70V57h6v13z" fill="#2a3a70"/><circle cx="100" cy="54" r="5" fill="#a78bfa"/><path d="M91 79c0-9 4-15 9-15s9 6 9 15z" fill="#a78bfa"/><path d="M46 88 70 32" stroke="#fff" stroke-opacity=".07" stroke-width="8"/></svg></div>
         <span class="tag">v2</span>
         <h3>Mirror</h3>
-        <p>The room reflected with real depth. Objects in the reflection shift the way they would in a real mirror as the viewer walks past.</p>
+        <p>A 3D scan of the room, shown as a reflection. Objects in it shift the way they would in a real mirror as the viewer moves.</p>
       </article>
       <article class="card">
         <div class="pic"><svg viewBox="0 0 200 120" aria-hidden="true"><defs><linearGradient id="vBot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ee7ff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><rect x="30" y="16" width="140" height="86" rx="7" fill="#04060b" stroke="#2a3349"/><rect x="36" y="22" width="128" height="74" rx="3" fill="#0f1730"/><path d="M36 96l38-26h52l38 26z" fill="#121b3a"/><path d="M88 61 76 49M112 61l12-12" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/><path d="M95 76v11M105 76v11" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/><g fill="url(#vBot)"><rect x="91" y="38" width="18" height="15" rx="4"/><rect x="88" y="56" width="24" height="21" rx="5"/></g><path d="M100 38v-5" stroke="#5ee7ff" stroke-width="1.6"/><circle cx="100" cy="31" r="2" fill="#f472b6"/><g fill="#061018"><circle cx="96" cy="45" r="1.8"/><circle cx="104" cy="45" r="1.8"/></g><path d="M138 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fde68a"/></svg></div>
         <span class="tag">v3</span>
         <h3>Virtual mirror</h3>
-        <p>The reflected room with an avatar in place of the viewer, such as a robot, a cartoon or an older or younger self, copying the viewer's movements.</p>
+        <p>The mirror mode with an avatar in place of the viewer, such as a robot, a cartoon or an older or younger version. The avatar copies the viewer's movements.</p>
       </article>
     </div>
   </section>
@@ -193,30 +193,30 @@ footer a{color:var(--muted)}
   <section id="roadmap" aria-labelledby="road-h">
     <div class="prose">
       <h2 id="road-h">Roadmap</h2>
-      <p>There is no fixed deadline. Each stage starts once the one before it works.</p>
+      <p>No fixed deadline. Each stage starts after the previous one works.</p>
     </div>
     <ol class="road" role="list">
-      <li class="now"><span class="when">Now</span><h3>Planning</h3><p>The spec, design decisions and tests come before any code.</p></li>
+      <li class="now"><span class="when">Now</span><h3>Planning</h3><p>Spec, design decisions and tests, before any code.</p></li>
       <li><span class="when">v1</span><h3>Window and Portal</h3><p>Runs in a browser on a MacBook connected to a large screen.</p></li>
       <li><span class="when">v2</span><h3>Mirror</h3><p>A 3D scan of the room, shown as a reflection.</p></li>
       <li><span class="when">v3</span><h3>Virtual mirror</h3><p>Body tracking drives an avatar that copies the viewer.</p></li>
-      <li><span class="when">Later</span><h3>Beyond the frame</h3><p>A projector extends the scene onto the wall around the screen.</p></li>
+      <li><span class="when">Later</span><h3>Projector</h3><p>A projector extends the scene onto the wall around the screen.</p></li>
     </ol>
   </section>
 
   <section id="rules" class="prose" aria-labelledby="rules-h">
     <h2 id="rules-h">Design rules</h2>
     <ul class="rules">
-      <li>Camera frames stay on the computer. They are processed in memory and discarded; nothing is recorded or uploaded.</li>
-      <li>The scene must stay locked in place. Visible lag or shake counts as a bug.</li>
-      <li>One viewer at a time, moving at a normal walking pace.</li>
-      <li>No special hardware. A webcam, a computer and any large screen, such as a TV or a big monitor.</li>
+      <li>Camera frames stay on the computer. They are processed in memory and discarded. Nothing is recorded or uploaded.</li>
+      <li>The scene must stay fixed in place. Visible lag or shake is treated as a bug.</li>
+      <li>One viewer at a time, moving at walking pace.</li>
+      <li>Standard hardware: a webcam, a computer and a large screen such as a TV or a monitor.</li>
     </ul>
   </section>
 
   <section id="background" class="prose" aria-labelledby="bg-h">
     <h2 id="bg-h">Background</h2>
-    <p>Head-tracked 3D became widely known through Johnny Lee's 2007 Wii Remote demo. Awesome Portal applies the same idea with an ordinary webcam and face tracking in the browser.</p>
+    <p>Head-tracked 3D was popularized by Johnny Lee's 2007 Wii Remote demo. Awesome Portal uses the same idea with a standard webcam and face tracking in the browser.</p>
   </section>
 
 </div>
@@ -224,7 +224,7 @@ footer a{color:var(--muted)}
 
 <footer>
   <div class="wrap">
-    <span>Awesome Portal is in the planning stage. This page will be updated as the project moves forward.</span>
+    <span>Awesome Portal is in the planning stage. This page will be updated as work continues.</span>
     <a href="https://github.com/SteveLakers/awesome-portal">GitHub</a>
   </div>
 </footer>
