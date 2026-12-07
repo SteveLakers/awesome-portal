@@ -1,59 +1,62 @@
 # Awesome Portal
 
-**Turn a TV into a window to another world.**
+A TV that pretends to be a window.
 
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="A TV on a wall showing a dusk world with a ringed planet. A person stands in front of it; a webcam tracks their eyes, and the world shifts with their head like a view through real glass.">
+  <img src="assets/hero.svg" width="100%" alt="Drawing of a TV on a wall showing a purple dusk world with a ringed planet. A person stands in front of it, a webcam on the TV tracks their eyes, and the world shifts as their head moves.">
 </p>
 
-A webcam follows your eyes. Every frame, the 3D world behind the screen is redrawn from exactly where you stand, so an ordinary TV stops looking like a flat picture and starts acting like a window, a portal or a mirror in the room.
+I'm trying to make a regular TV look like a window into another world. A webcam keeps track of where your eyes are, and the 3D scene gets redrawn from that exact spot every frame, so when you walk around, the picture shifts like it would through real glass.
 
-> **Status: planning.** No code yet. The spec, design decisions and tests come first.
+The picture above is a drawing, not a screenshot. There's nothing to screenshot yet because I'm still planning and there's no code. I'm writing the spec and the tests first, so there's less bug fixing later.
 
-**Website:** [stevelakers.github.io/awesome-portal](https://stevelakers.github.io/awesome-portal/)
+Website: [stevelakers.github.io/awesome-portal](https://stevelakers.github.io/awesome-portal/)
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    A["Webcam on the TV"] --> B["Face tracking finds<br/>the point between your pupils"]
-    B --> C["Your eye position in 3D<br/>(meters, from the screen)"]
-    C --> D["3D world redrawn from your eye<br/>(off-axis camera)"]
-    D --> E["The TV acts like<br/>a window in the room"]
+    A["Webcam on the TV"] --> B["Face tracking finds<br/>the spot between your pupils"]
+    B --> C["3D position of your eyes<br/>(meters from the screen)"]
+    C --> D["Scene gets redrawn<br/>from that spot"]
+    D --> E["TV looks like<br/>a hole in the wall"]
 ```
 
-Depth comes from motion parallax: as you move, near and far things slide past each other the way they do behind real glass. Both eyes see the same image, so there is nothing to wear.
+1. A webcam on top of the TV sees your face. The video stays on the computer and never gets saved.
+2. Face tracking ([MediaPipe](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker)) finds the spot between your pupils.
+3. That spot becomes a 3D position in the room, in meters from the middle of the screen.
+4. [three.js](https://threejs.org/) draws the scene as if the TV were a hole in the wall and you were looking through it from exactly where you're standing. Graphics people call this an off-axis projection.
 
-## Modes
+There's no stereo 3D here. Both eyes see the same image, so there are no glasses or headset to wear. The depth comes from motion: when you move, near things and far things slide past each other like they do through a window.
 
-| Mode | What you see | Version |
-|---|---|---|
-| **Window** | Another world behind the TV, framed by its edges: a forest, a space station, a city at night, an aquarium | v1 |
-| **Portal** | A glowing round or arched opening into another world that can open as you walk up | v1, the star |
-| **Mirror** | Your room reflected with real depth, shifting like a real mirror as you walk | v2 |
-| **Virtual mirror** | A different version of you copying your moves: a robot, a cartoon, an older or younger self | v3 |
+What can ruin all of this is lag. If the picture trails behind your head even a little, the effect falls apart, so a lot of the planning is about keeping that delay tiny.
 
-All four share the same eye tracking and the same camera math. Only what sits behind the glass changes.
+## What it'll do
 
-## Roadmap
+- **Window** (v1). The TV looks out on some other place, like a forest, a space station, a city at night or an aquarium.
+- **Portal** (v1, the big one). A glowing doorway, round or arched, into another world that opens up as you walk toward it.
+- **Mirror** (v2). Your own room, reflected, with real depth.
+- **Virtual mirror** (v3). Like the mirror, except the person in it is a robot, a cartoon or an older or younger you, copying whatever you do.
 
-1. **Now: planning.** Spec, design decisions and tests first, so the build has fewer surprises.
-2. **v1: Window + Portal.** In the browser on a MacBook, driving an ordinary 4K TV.
-3. **v2: Mirror.** A 3D scan of the room, reflected with the right depth.
-4. **v3: Virtual mirror.** Body tracking drives an avatar that copies you.
-5. **Later: beyond the frame.** A projector extends the world onto the wall around the TV.
+They all use the same tracking and camera math. Only what's on the other side changes.
 
-## Principles
+## The plan
 
-- **Private by design.** Camera frames are processed in memory and never saved or uploaded. Only numbers, like where your eyes are, get logged.
-- **Locked in place.** The world should stay fixed behind the glass as you walk, with no visible lag or shake.
-- **Made for one.** One viewer at a time, walking around the room at a normal pace.
-- **Everyday gear.** A webcam, a laptop and an ordinary 4K TV. No headset, no special screen.
+No deadline and no rush. The end goal is a portal on the wall in my room.
 
-## Planned tech
+1. Now: planning.
+2. v1: Window and Portal, running in a browser on a MacBook plugged into a normal 4K TV.
+3. v2: Mirror.
+4. v3: Virtual mirror.
+5. Someday: a projector that spills the world out onto the wall around the TV.
 
-[three.js](https://threejs.org/) for the 3D rendering and [MediaPipe](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker) for face tracking, running in the browser.
+## Ground rules
 
-## Inspiration
+- The camera feed stays on the computer. Frames get processed in memory and thrown away. Nothing is recorded or uploaded.
+- The world has to stay put. If it wobbles or lags behind your head, it isn't done.
+- It's for one person at a time (mostly me), walking around at a normal pace.
+- No fancy hardware. A webcam, a computer and a normal 4K TV. I'm not buying a 100-inch micro-LED for this.
 
-Head-tracked 3D was made famous by Johnny Lee's 2007 Wii Remote demo. Awesome Portal brings the idea to a plain webcam and a big TV.
+## Where the idea comes from
+
+Johnny Lee's Wii Remote head-tracking demo from 2007 is where a lot of people first saw this trick. Awesome Portal is the same basic idea, with a plain webcam and face tracking instead of a Wii Remote.

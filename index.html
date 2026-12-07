@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Awesome Portal: turn a TV into a window to another world</title>
-<meta name="description" content="A webcam follows your eyes and the 3D world behind the screen is redrawn from where you stand, every frame, so an ordinary TV acts like a window, a portal or a mirror. In planning.">
+<title>Awesome Portal: a TV that pretends to be a window</title>
+<meta name="description" content="I'm trying to make a regular TV look like a window into another world. A webcam tracks your eyes and the scene gets redrawn from wherever you're standing. Still planning, no code yet.">
 <meta name="theme-color" content="#070a14">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://stevelakers.github.io/awesome-portal/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Awesome Portal">
 <meta property="og:title" content="Awesome Portal">
-<meta property="og:description" content="Turn a TV into a window to another world. A webcam follows your eyes, and the 3D world is redrawn from where you stand, every frame.">
+<meta property="og:description" content="A TV that pretends to be a window. A webcam tracks your eyes and the scene gets redrawn from wherever you're standing.">
 <meta property="og:url" content="https://stevelakers.github.io/awesome-portal/">
 <meta property="og:image" content="https://stevelakers.github.io/awesome-portal/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A TV on a wall showing a dusk world with a ringed planet, and a person in front of it whose eyes a webcam tracks.">
+<meta property="og:image:alt" content="Drawing of a TV on a wall showing a dusk world with a ringed planet, with a person in front of it whose eyes a webcam is tracking.">
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   --bg:#070a14;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.15);
-  --text:#e9edf7;--muted:#a3acc2;--dim:#8a93ab;
+  --text:#e9edf7;--body:#c5cbe0;--muted:#a3acc2;--dim:#8a93ab;
   --cyan:#5ee7ff;--violet:#a78bfa;--pink:#f472b6;
   --grad:linear-gradient(90deg,#5ee7ff,#a78bfa 50%,#f472b6);
   color-scheme:dark;
@@ -33,7 +33,7 @@ body{
   margin:0;color:var(--text);background-color:var(--bg);
   background-image:radial-gradient(1100px 560px at 50% -140px,rgba(124,92,255,.24),transparent 70%),radial-gradient(700px 380px at 92% 2%,rgba(94,231,255,.08),transparent 70%);
   background-repeat:no-repeat;
-  font:400 17px/1.6 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font:400 17px/1.65 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
@@ -59,36 +59,38 @@ a{color:var(--cyan);text-underline-offset:3px}
 h1{margin:0 0 16px;font-size:clamp(46px,8.4vw,88px);line-height:1;letter-spacing:-.04em;font-weight:800}
 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tagline{margin:0 0 14px;font-size:clamp(20px,2.7vw,27px);font-weight:500;letter-spacing:-.015em}
-.lede{max-width:700px;margin:0 auto;color:var(--muted);font-size:18px}
+.lede{max-width:680px;margin:0 auto;color:var(--muted);font-size:18px}
 .art{margin:52px auto 0;max-width:1100px}
 .art img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:22px;box-shadow:0 40px 90px -30px rgba(124,92,255,.45)}
 .art figcaption{margin-top:14px;color:var(--dim);font-size:15px}
 
-section{padding-top:104px}
-.kicker{margin:0 0 10px;color:var(--cyan);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-h2{margin:0 0 12px;font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.03em}
-.sub{max-width:660px;margin:0 0 36px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0;padding:0;list-style:none}
+section{padding-top:96px}
+h2{margin:0 0 16px;font-size:clamp(28px,3.8vw,40px);line-height:1.12;letter-spacing:-.025em}
+.prose{max-width:720px}
+.prose p{margin:0 0 16px;color:var(--body)}
+.prose p:last-child{margin-bottom:0}
+.how{margin:8px 0 28px;padding:0;list-style:none;counter-reset:n}
+.how li{position:relative;padding:15px 0 15px 50px;border-top:1px solid var(--line);color:var(--body)}
+.how li:last-child{border-bottom:1px solid var(--line)}
+.how li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:14px;width:32px;height:32px;border-radius:50%;background:var(--grad);color:#061018;font-size:15px;font-weight:800;line-height:32px;text-align:center}
+.rules{margin:8px 0 0;padding:0;list-style:none}
+.rules li{position:relative;padding:14px 0 14px 28px;border-top:1px solid var(--line);color:var(--body)}
+.rules li:last-child{border-bottom:1px solid var(--line)}
+.rules li::before{content:"";position:absolute;left:4px;top:25px;width:8px;height:8px;border-radius:50%;background:var(--violet)}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
 @media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.grid{grid-template-columns:1fr}}
 .card{position:relative;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
 .card h3{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}
 .card p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
-.num{color:var(--dim);font-size:13px;font-weight:700;letter-spacing:.08em}
-.ico{display:grid;place-items:center;width:44px;height:44px;margin:10px 0 16px;border:1px solid rgba(94,231,255,.2);border-radius:12px;background:rgba(94,231,255,.08);color:var(--cyan)}
-.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media (min-width:961px){.steps li:not(:last-child)::after{content:"";position:absolute;top:50%;right:-12px;width:8px;height:8px;border-top:2px solid var(--line2);border-right:2px solid var(--line2);transform:translateY(-50%) rotate(45deg)}}
-.note{margin-top:16px;padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:rgba(167,139,250,.07)}
-.note p{margin:0;color:var(--muted)}
-.note b{color:var(--text)}
-
 .pic{margin:-6px -6px 16px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#0a0f1f}
 .pic svg{display:block;width:100%;height:auto}
 .tag{display:inline-block;margin-bottom:10px;padding:3px 10px;border:1px solid var(--line2);border-radius:999px;color:var(--muted);font-size:12.5px;font-weight:700;letter-spacing:.02em}
 .tag.v1{border-color:transparent;background:var(--cyan);color:#061018}
 .star{border-color:transparent;background:linear-gradient(#0d1326,#0d1326) padding-box,var(--grad) border-box}
 
-.road{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin:0;padding:0;list-style:none}
+.road{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin:32px 0 0;padding:0;list-style:none}
 .road::before{content:"";position:absolute;top:6px;left:8px;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet) 45%,var(--pink) 75%,rgba(244,114,182,.1))}
 .road li{position:relative;padding-top:36px}
 .road li::before{content:"";position:absolute;top:0;left:0;width:14px;height:14px;border:2px solid var(--violet);border-radius:50%;background:var(--bg)}
@@ -102,8 +104,6 @@ h2{margin:0 0 12px;font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spac
   .road li{padding:0 0 0 36px}
 }
 
-.credit{max-width:760px;margin:0 auto;text-align:center}
-.credit p:last-child{margin:0;color:var(--muted)}
 footer{margin-top:112px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--dim);font-size:14.5px}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
 footer a{color:var(--muted)}
@@ -121,7 +121,7 @@ footer a{color:var(--muted)}
     <nav class="nav" aria-label="Sections">
       <a href="#how">How it works</a>
       <a href="#modes">Modes</a>
-      <a href="#roadmap">Roadmap</a>
+      <a href="#plan">The plan</a>
       <a class="gh" href="https://github.com/SteveLakers/awesome-portal">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
         GitHub
@@ -134,125 +134,89 @@ footer a{color:var(--muted)}
 <div class="wrap">
 
   <section class="hero" aria-labelledby="title">
-    <p class="pill"><i aria-hidden="true"></i>In planning · no code yet</p>
+    <p class="pill"><i aria-hidden="true"></i>Still planning, no code yet</p>
     <h1 id="title">Awesome <span class="grad">Portal</span></h1>
-    <p class="tagline">Turn a TV into a window to another world.</p>
-    <p class="lede">A webcam follows your eyes. Every frame, the 3D world behind the screen is redrawn from exactly where you stand, so an ordinary TV stops looking like a flat picture and starts acting like a window, a portal or a mirror in the room.</p>
+    <p class="tagline">A TV that pretends to be a window.</p>
+    <p class="lede">I'm trying to make a regular TV look like a window into another world. A webcam keeps track of where your eyes are, and the 3D scene gets redrawn from that exact spot every frame, so when you walk around, the picture shifts like it would through real glass.</p>
     <figure class="art">
-      <img src="assets/hero.svg" width="1200" height="630" alt="A TV on a wall showing a dusk world with a ringed planet. A person stands in front of it, moving side to side; a webcam on the TV tracks their eyes, and the world shifts with their head like a view through real glass.">
-      <figcaption>Move, and the view shifts the way it would through real glass.</figcaption>
+      <img src="assets/hero.svg" width="1200" height="630" alt="Drawing of a TV on a wall showing a purple dusk world with a ringed planet. A person stands in front of it, a webcam on the TV tracks their eyes, and the world shifts as their head moves.">
+      <figcaption>This is a drawing, not a screenshot. There's nothing to screenshot yet.</figcaption>
     </figure>
   </section>
 
-  <section id="how" aria-labelledby="how-h">
-    <p class="kicker">How it works</p>
-    <h2 id="how-h">Four steps, every frame</h2>
-    <p class="sub">The idea is simple: draw the picture from the viewer's real eye position. Doing it fast and steady enough to fool your eyes is the hard part.</p>
-    <ol class="grid steps" role="list">
-      <li class="card">
-        <span class="num">01</span>
-        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6.5"/><circle cx="12" cy="10" r="2.5"/><path d="M8 21h8M12 16.5V21"/></svg></div>
-        <h3>Watch</h3>
-        <p>A webcam on top of the TV sees your face. Frames stay in memory and are never saved.</p>
-      </li>
-      <li class="card">
-        <span class="num">02</span>
-        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></div>
-        <h3>Find your eyes</h3>
-        <p>Face tracking (MediaPipe) finds the point between your pupils, many times a second.</p>
-      </li>
-      <li class="card">
-        <span class="num">03</span>
-        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13V3.5M12 13l8 4.6M12 13l-8 4.6M9.5 6 12 3.5 14.5 6"/><circle cx="12" cy="13" r="1.6"/></svg></div>
-        <h3>Place you in 3D</h3>
-        <p>That point becomes your eye position in the room, in meters, measured from the center of the screen.</p>
-      </li>
-      <li class="card">
-        <span class="num">04</span>
-        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="m6 14 4-4.5 3 3 2-2 3 3.5M9 21h6"/></svg></div>
-        <h3>Redraw the world</h3>
-        <p>three.js renders the scene from your eye through the four corners of the picture: an off-axis camera.</p>
-      </li>
+  <section id="how" class="prose" aria-labelledby="how-h">
+    <h2 id="how-h">How does it work?</h2>
+    <p>The trick is old. Making it fast and steady enough that your brain actually buys it is the hard part. Here's the rough version:</p>
+    <ol class="how">
+      <li>A webcam on top of the TV sees your face. The video stays on the computer and never gets saved.</li>
+      <li>Face tracking (Google's MediaPipe) finds the spot between your pupils.</li>
+      <li>That spot becomes a 3D position in the room, in meters from the middle of the screen.</li>
+      <li>three.js draws the scene as if the TV were a hole in the wall and you were looking through it from exactly where you're standing. Graphics people call this an off-axis projection.</li>
     </ol>
-    <div class="note"><p><b>Why it looks deep.</b> As you move, near and far things slide past each other the way they do behind real glass. That's motion parallax, and it needs no glasses or headset: both eyes see the same image.</p></div>
+    <p>There's no stereo 3D here. Both eyes see the same image, so there are no glasses or headset to wear. The depth comes from motion: when you move, near things and far things slide past each other like they do through a window.</p>
+    <p>What can ruin all of this is lag. If the picture trails behind your head even a little, the effect falls apart, so a lot of the planning is about keeping that delay tiny.</p>
   </section>
 
   <section id="modes" aria-labelledby="modes-h">
-    <p class="kicker">Modes</p>
-    <h2 id="modes-h">One illusion, four ways to use it</h2>
-    <p class="sub">Every mode shares the same eye tracking and the same camera math. Only what sits behind the glass changes.</p>
+    <div class="prose">
+      <h2 id="modes-h">What it'll do</h2>
+      <p>All of these use the same tracking and the same camera math. The only difference is what's on the other side of the glass.</p>
+    </div>
     <div class="grid">
       <article class="card">
         <div class="pic"><svg viewBox="0 0 200 120" aria-hidden="true"><defs><linearGradient id="wSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f2e"/><stop offset=".6" stop-color="#3b1d6e"/><stop offset="1" stop-color="#e0727a"/></linearGradient></defs><rect x="30" y="16" width="140" height="86" rx="7" fill="#04060b" stroke="#2a3349"/><rect x="36" y="22" width="128" height="74" rx="3" fill="url(#wSky)"/><circle cx="136" cy="40" r="9" fill="#ffc29a"/><g fill="#fff"><circle cx="62" cy="34" r=".9"/><circle cx="90" cy="30" r=".8"/><circle cx="112" cy="46" r=".7"/><circle cx="74" cy="50" r=".7"/></g><path d="M36 96V72l18-14 14 10 18-18 20 16 14-8 22 14 22-6v30z" fill="#5a3a8c"/><path d="M36 96V84c20-6 40 2 64-2s44-4 64 0v14z" fill="#160d33"/></svg></div>
         <span class="tag v1">v1</span>
         <h3>Window</h3>
-        <p>Another world behind the TV, framed by its edges: a forest, a space station, a city at night, an aquarium.</p>
+        <p>The basic one. The TV looks out on some other place, like a forest, a space station, a city at night or an aquarium.</p>
       </article>
       <article class="card star">
         <div class="pic"><svg viewBox="0 0 200 120" aria-hidden="true"><defs><radialGradient id="pIn" cx=".5" cy=".6" r=".7"><stop offset="0" stop-color="#3a2290"/><stop offset="1" stop-color="#080b1c"/></radialGradient><linearGradient id="pRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ee7ff"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient><filter id="pGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter></defs><path d="M70 104V56a30 30 0 0 1 60 0v48z" fill="url(#pIn)"/><g fill="#fff"><circle cx="88" cy="52" r="1"/><circle cx="110" cy="64" r=".8"/><circle cx="96" cy="80" r="1.1"/><circle cx="118" cy="44" r=".7"/><circle cx="82" cy="90" r=".8"/></g><path d="M70 104V56a30 30 0 0 1 60 0v48" fill="none" stroke="url(#pRim)" stroke-width="8" filter="url(#pGlow)" opacity=".85"/><path d="M70 104V56a30 30 0 0 1 60 0v48" fill="none" stroke="url(#pRim)" stroke-width="2.5"/><path d="M44 104h112" stroke="#2a3349" stroke-width="1.5"/><g fill="#fde68a"><circle cx="140" cy="70" r="1.6" opacity=".9"/><circle cx="148" cy="57" r="1.1" opacity=".7"/><circle cx="58" cy="64" r="1.3" opacity=".8"/></g></svg></div>
-        <span class="tag v1">v1 · the star</span>
+        <span class="tag v1">v1</span>
         <h3>Portal</h3>
-        <p>A glowing round or arched opening into another world. It can open as you walk up, with sparks, leaves or fish drifting through toward you.</p>
+        <p>This is the big one for v1. A glowing doorway, round or arched, into another world. The idea is that it opens up as you walk toward it, maybe with sparks, leaves or even fish drifting through.</p>
       </article>
       <article class="card">
         <div class="pic"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="30" y="16" width="140" height="86" rx="7" fill="#04060b" stroke="#2a3349"/><rect x="36" y="22" width="128" height="74" rx="3" fill="#0f1730"/><rect x="74" y="36" width="52" height="34" fill="#16204a"/><path d="M36 22l38 14M164 22l-38 14M36 96l38-26M164 96l-38-26M88 70l-8 26M112 70l8 26M100 70v26" stroke="#2e3d6b"/><rect x="80" y="41" width="14" height="11" rx="1.5" fill="#2a3a70"/><path d="M114 70V57h6v13z" fill="#2a3a70"/><circle cx="100" cy="54" r="5" fill="#a78bfa"/><path d="M91 79c0-9 4-15 9-15s9 6 9 15z" fill="#a78bfa"/><path d="M46 88 70 32" stroke="#fff" stroke-opacity=".07" stroke-width="8"/></svg></div>
         <span class="tag">v2</span>
         <h3>Mirror</h3>
-        <p>Your room reflected with real depth. Furniture shifts the way it would in a real mirror as you walk past.</p>
+        <p>Your own room, reflected, with real depth. Stuff behind you moves the way it would in an actual mirror when you walk past.</p>
       </article>
       <article class="card">
         <div class="pic"><svg viewBox="0 0 200 120" aria-hidden="true"><defs><linearGradient id="vBot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ee7ff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><rect x="30" y="16" width="140" height="86" rx="7" fill="#04060b" stroke="#2a3349"/><rect x="36" y="22" width="128" height="74" rx="3" fill="#0f1730"/><path d="M36 96l38-26h52l38 26z" fill="#121b3a"/><path d="M88 61 76 49M112 61l12-12" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round"/><path d="M95 76v11M105 76v11" stroke="#a78bfa" stroke-width="4" stroke-linecap="round"/><g fill="url(#vBot)"><rect x="91" y="38" width="18" height="15" rx="4"/><rect x="88" y="56" width="24" height="21" rx="5"/></g><path d="M100 38v-5" stroke="#5ee7ff" stroke-width="1.6"/><circle cx="100" cy="31" r="2" fill="#f472b6"/><g fill="#061018"><circle cx="96" cy="45" r="1.8"/><circle cx="104" cy="45" r="1.8"/></g><path d="M138 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fde68a"/></svg></div>
         <span class="tag">v3</span>
         <h3>Virtual mirror</h3>
-        <p>A different version of you copying your moves: a robot, a cartoon, an older or younger self.</p>
+        <p>Like the mirror, except the person in it isn't quite you. Could be a robot, a cartoon or an older or younger you, copying whatever you do.</p>
       </article>
     </div>
   </section>
 
-  <section id="roadmap" aria-labelledby="road-h">
-    <p class="kicker">Roadmap</p>
-    <h2 id="road-h">Where it's headed</h2>
-    <p class="sub">Built in small steps. Each one gets tested before the next begins.</p>
+  <section id="plan" aria-labelledby="plan-h">
+    <div class="prose">
+      <h2 id="plan-h">The plan</h2>
+      <p>No deadline and no rush. The end goal is a portal on the wall in my room.</p>
+    </div>
     <ol class="road" role="list">
-      <li class="now"><span class="when">Now</span><h3>Planning</h3><p>Spec, design decisions and tests come first, so the build has fewer surprises.</p></li>
-      <li><span class="when">v1</span><h3>Window + Portal</h3><p>Runs in the browser on a MacBook, driving an ordinary 4K TV.</p></li>
-      <li><span class="when">v2</span><h3>Mirror</h3><p>A 3D scan of the room, reflected with the right depth.</p></li>
-      <li><span class="when">v3</span><h3>Virtual mirror</h3><p>Body tracking drives an avatar that copies you.</p></li>
-      <li><span class="when">Later</span><h3>Beyond the frame</h3><p>A projector extends the world onto the wall around the TV.</p></li>
+      <li class="now"><span class="when">Now</span><h3>Planning</h3><p>Writing the spec and the tests before any code, so there's less bug fixing later.</p></li>
+      <li><span class="when">v1</span><h3>Window and Portal</h3><p>Running in a browser on a MacBook, plugged into a normal 4K TV.</p></li>
+      <li><span class="when">v2</span><h3>Mirror</h3><p>Scan the room in 3D and show it reflected.</p></li>
+      <li><span class="when">v3</span><h3>Virtual mirror</h3><p>Add body tracking so an avatar can copy your moves.</p></li>
+      <li><span class="when">Someday</span><h3>Past the edges</h3><p>A projector that spills the world out onto the wall around the TV.</p></li>
     </ol>
   </section>
 
-  <section id="principles" aria-labelledby="rules-h">
-    <p class="kicker">Principles</p>
-    <h2 id="rules-h">What it's built around</h2>
-    <div class="grid">
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8.2-7 9.5-4-1.3-7-5.1-7-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></div>
-        <h3>Private by design</h3>
-        <p>Camera frames are processed in memory and never saved or uploaded. Only numbers, like where your eyes are, get logged.</p>
-      </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1.5V5M12 19v3.5M1.5 12H5M19 12h3.5"/></svg></div>
-        <h3>Locked in place</h3>
-        <p>The goal: the world stays fixed behind the glass as you walk, with no visible lag or shake.</p>
-      </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c1.4-4 4.2-6 7.5-6s6.1 2 7.5 6"/></svg></div>
-        <h3>Made for one</h3>
-        <p>One viewer at a time, walking around the room at a normal pace.</p>
-      </div>
-      <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="12.5" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <h3>Everyday gear</h3>
-        <p>A webcam, a laptop and an ordinary 4K TV. No headset, no special screen.</p>
-      </div>
-    </div>
+  <section id="rules" class="prose" aria-labelledby="rules-h">
+    <h2 id="rules-h">Ground rules</h2>
+    <ul class="rules">
+      <li>The camera feed stays on the computer. Frames get processed in memory and thrown away. Nothing is recorded or uploaded.</li>
+      <li>The world has to stay put. If it wobbles or lags behind your head, it isn't done.</li>
+      <li>It's for one person at a time (mostly me), walking around at a normal pace.</li>
+      <li>No fancy hardware. A webcam, a computer and a normal 4K TV. I'm not buying a 100-inch micro-LED for this.</li>
+    </ul>
   </section>
 
-  <section class="credit" aria-labelledby="credit-h">
-    <p class="kicker">Inspiration</p>
-    <h2 id="credit-h">An old trick, a new room</h2>
-    <p>Head-tracked 3D was made famous by Johnny Lee's 2007 Wii Remote demo. Awesome Portal brings the idea to a plain webcam and a big TV, with face tracking running in the browser.</p>
+  <section id="credit" class="prose" aria-labelledby="credit-h">
+    <h2 id="credit-h">Where the idea comes from</h2>
+    <p>Johnny Lee's Wii Remote head-tracking demo from 2007 is where a lot of people first saw this trick. Awesome Portal is the same basic idea, with a plain webcam and face tracking instead of a Wii Remote.</p>
   </section>
 
 </div>
@@ -260,8 +224,8 @@ footer a{color:var(--muted)}
 
 <footer>
   <div class="wrap">
-    <span>Awesome Portal · in planning. This page grows with the project.</span>
-    <a href="https://github.com/SteveLakers/awesome-portal">View on GitHub</a>
+    <span>Awesome Portal. Still planning, so I'll keep updating this page as I go.</span>
+    <a href="https://github.com/SteveLakers/awesome-portal">GitHub</a>
   </div>
 </footer>
 </body>
