@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="t d">
+<title id="t">Awesome Portal: a TV that acts like a window</title>
+<desc id="d">A wall-mounted TV shows a dusk landscape with a ringed planet. A person stands in front of it, moving side to side. A webcam on the TV tracks their eyes, and the landscape shifts with their head the way a view through real glass would: far layers move more than near ones.</desc>
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1530"/><stop offset="1" stop-color="#05070f"/></linearGradient>
+<radialGradient id="spill" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#7c5cff" stop-opacity=".38"/><stop offset=".5" stop-color="#3b6cf6" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b26"/><stop offset=".45" stop-color="#2a1660"/><stop offset=".8" stop-color="#a4437a"/><stop offset="1" stop-color="#ff9e6d"/></linearGradient>
+<radialGradient id="planet" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#fff0d6"/><stop offset=".5" stop-color="#ffb38a"/><stop offset="1" stop-color="#b8436b"/></radialGradient>
+<linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d5cc4"/><stop offset="1" stop-color="#3a2470"/></linearGradient>
+<linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9e6d" stop-opacity="0"/><stop offset="1" stop-color="#ff9e6d" stop-opacity=".22"/></linearGradient>
+<linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d2675"/><stop offset="1" stop-color="#1f1245"/></linearGradient>
+<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#160d33"/><stop offset="1" stop-color="#0a0618"/></linearGradient>
+<radialGradient id="vig" cx=".5" cy=".5" r=".72"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset=".22" stop-color="#fff" stop-opacity=".03"/><stop offset=".23" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="rimH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8be9ff" stop-opacity=".95"/><stop offset=".3" stop-color="#a78bfa" stop-opacity=".55"/><stop offset=".55" stop-color="#a78bfa" stop-opacity="0"/></linearGradient>
+<linearGradient id="rimS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8be9ff" stop-opacity=".7"/><stop offset=".3" stop-color="#a78bfa" stop-opacity="0"/></linearGradient>
+<clipPath id="screen"><rect x="296" y="74" width="608" height="342" rx="6"/></clipPath>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<style>
+.a{animation:9s ease-in-out -4.5s infinite alternate both}
+.viewer{animation-name:viewer}
+.far{animation-name:far}
+.mtn{animation-name:mtn}
+.hill{animation-name:hill}
+.near{animation-name:near}
+.track{animation-name:track;transform-box:view-box;transform-origin:600px 66px}
+@keyframes viewer{from{transform:translateX(-110px)}to{transform:translateX(110px)}}
+@keyframes far{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
+@keyframes mtn{from{transform:translateX(-38px)}to{transform:translateX(38px)}}
+@keyframes hill{from{transform:translateX(-24px)}to{transform:translateX(24px)}}
+@keyframes near{from{transform:translateX(-9px)}to{transform:translateX(9px)}}
+@keyframes track{from{transform:skewX(-15deg)}to{transform:skewX(15deg)}}
+.ants{animation:ants 1.2s linear infinite}
+@keyframes ants{to{stroke-dashoffset:-18}}
+.tw{animation:tw 3.2s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
+.led{animation:led 1.6s ease-in-out infinite alternate}
+@keyframes led{from{opacity:.35}to{opacity:1}}
+.sp{opacity:.6;animation:sp 6s linear infinite}
+@keyframes sp{0%{transform:translateY(8px);opacity:0}25%{opacity:1}100%{transform:translateY(-38px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="1200" height="630" fill="url(#wall)"/>
+<ellipse cx="600" cy="250" rx="560" ry="280" fill="url(#spill)"/>
+<rect x="284" y="62" width="632" height="366" rx="14" fill="#04060b" stroke="#232b40" stroke-width="1.5"/>
+<g clip-path="url(#screen)">
+<rect x="176" y="74" width="848" height="344" fill="url(#sky)"/>
+<g class="a far" fill="#fff">
+<circle class="tw" style="animation-delay:-2.6s" cx="560.4" cy="181.1" r="1.1" opacity="0.62"/><circle cx="342" cy="224.3" r="1.1" opacity="0.73"/><circle cx="843.8" cy="98.7" r="1" opacity="0.44"/><circle cx="632.2" cy="239.6" r="1.6" opacity="0.38"/><circle cx="1001.2" cy="252.8" r="1.6" opacity="0.79"/><circle cx="724.9" cy="192.3" r="1.3" opacity="0.39"/><circle class="tw" style="animation-delay:-1.4s" cx="213.7" cy="237.7" r="1.3" opacity="0.37"/><circle cx="550.5" cy="231.1" r="1.3" opacity="0.49"/><circle cx="428.7" cy="82.8" r="0.7" opacity="0.62"/><circle cx="415.4" cy="258.6" r="0.7" opacity="0.77"/><circle cx="446.3" cy="122.7" r="1" opacity="0.37"/><circle cx="652.5" cy="101.1" r="0.7" opacity="0.86"/><circle class="tw" style="animation-delay:-0.6s" cx="505.6" cy="251.6" r="1.6" opacity="0.35"/><circle cx="941.3" cy="165.2" r="1.6" opacity="0.59"/><circle cx="244.8" cy="193.4" r="1.6" opacity="0.51"/><circle cx="256.5" cy="140.9" r="1.1" opacity="0.80"/><circle cx="282.2" cy="125.6" r="0.7" opacity="0.36"/><circle cx="570.8" cy="168.2" r="1.6" opacity="0.69"/><circle class="tw" style="animation-delay:-1.3s" cx="556.3" cy="115.8" r="1.6" opacity="0.81"/><circle cx="503.3" cy="151.9" r="0.8" opacity="0.35"/><circle cx="903.1" cy="254.5" r="1.3" opacity="0.53"/><circle cx="920.2" cy="119.3" r="1.1" opacity="0.95"/><circle cx="684.9" cy="184.1" r="0.7" opacity="0.94"/><circle cx="361.4" cy="127.7" r="1.3" opacity="0.55"/><circle class="tw" style="animation-delay:-1.9s" cx="430.5" cy="95" r="0.7" opacity="0.48"/><circle cx="196.9" cy="147.3" r="1.3" opacity="0.62"/><circle cx="982" cy="167.6" r="1.3" opacity="0.43"/><circle cx="505.2" cy="193" r="1" opacity="0.90"/><circle cx="864.4" cy="126.2" r="0.8" opacity="0.45"/><circle cx="707.3" cy="180" r="1.6" opacity="0.92"/><circle class="tw" style="animation-delay:-0.3s" cx="918" cy="188.8" r="1.1" opacity="0.38"/><circle cx="610.3" cy="127.2" r="1.6" opacity="0.77"/><circle cx="397.8" cy="227.8" r="1.3" opacity="0.64"/><circle cx="616.7" cy="246.5" r="0.7" opacity="0.43"/><circle cx="582.8" cy="197.7" r="1.3" opacity="0.72"/><circle cx="417.1" cy="244.4" r="0.8" opacity="0.80"/><circle class="tw" style="animation-delay:-0.5s" cx="241.5" cy="154.8" r="0.8" opacity="0.39"/><circle cx="490.8" cy="183.3" r="0.8" opacity="0.41"/><circle cx="299.2" cy="161.7" r="1" opacity="0.74"/><circle cx="759.1" cy="185.4" r="0.8" opacity="0.70"/><circle cx="952.4" cy="166" r="1" opacity="0.77"/><circle cx="985" cy="85.8" r="1.6" opacity="0.39"/><circle class="tw" style="animation-delay:-0.2s" cx="240" cy="137.1" r="0.8" opacity="0.95"/><circle cx="638.4" cy="212.4" r="1.6" opacity="0.79"/><circle cx="291.8" cy="252.5" r="1" opacity="0.56"/><circle cx="754" cy="241.4" r="1.1" opacity="0.92"/><circle cx="209.2" cy="170.5" r="0.7" opacity="0.72"/><circle cx="502.1" cy="185.1" r="1.3" opacity="0.39"/>
+<circle cx="430" cy="128" r="11" fill="#d9d2ff" opacity=".85"/>
+<g transform="translate(742 166) rotate(-16)">
+<path d="M-70 0A70 15 0 0 1 70 0" fill="none" stroke="#ffd8b0" stroke-width="3.5" opacity=".5"/>
+<circle r="40" fill="url(#planet)"/>
+<path d="M-70 0A70 15 0 0 0 70 0" fill="none" stroke="#ffd8b0" stroke-width="3.5" opacity=".85"/>
+</g>
+</g>
+<g class="a mtn"><polygon points="176,418 176,296 236,262 292,288 352,226 420,280 486,246 548,296 626,232 690,280 770,210 842,270 902,240 962,286 1024,256 1024,418" fill="url(#mtnFar)"/></g>
+<rect x="176" y="290" width="848" height="128" fill="url(#haze)"/>
+<g class="a hill"><path d="M176 418L176 338C256 316 330 328 402 342C474 356 540 322 620 318C700 314 760 346 842 340C912 334 962 318 1024 324L1024 418Z" fill="url(#mtnMid)"/><g fill="#1a1040"><polygon points="470,330 473.1,338.8 471.6,338.8 474.8,346.9 472.9,346.9 476,354.2 470.8,354.2 470.8,356 469.2,356 469.2,354.2 464,354.2 467.1,346.9 465.2,346.9 468.4,338.8 466.9,338.8"/><polygon points="488,336 490.4,342.8 489.2,342.8 491.7,349 490.2,349 492.6,354.6 488.6,354.6 488.6,356 487.4,356 487.4,354.6 483.4,354.6 485.8,349 484.3,349 486.8,342.8 485.6,342.8"/><polygon points="706,306 708.9,314.2 707.4,314.2 710.4,321.6 708.6,321.6 711.5,328.3 706.8,328.3 706.8,330 705.2,330 705.2,328.3 700.5,328.3 703.4,321.6 701.6,321.6 704.6,314.2 703.1,314.2"/><polygon points="722,314 724.2,320.1 723.1,320.1 725.3,325.7 724,325.7 726.1,330.7 722.6,330.7 722.6,332 721.4,332 721.4,330.7 717.9,330.7 720,325.7 718.7,325.7 720.9,320.1 719.8,320.1"/><polygon points="906,315 908.6,322.5 907.3,322.5 910,329.3 908.4,329.3 911.1,335.5 906.7,335.5 906.7,337 905.3,337 905.3,335.5 900.9,335.5 903.6,329.3 902,329.3 904.7,322.5 903.4,322.5"/></g></g>
+<g class="a near"><path d="M176 418L176 384C276 372 356 394 456 390C556 386 640 398 740 392C840 386 922 372 1024 380L1024 418Z" fill="url(#ground)"/><g fill="#0b0718"><polygon points="300,316 311,347.3 305.5,347.3 316.9,375.8 310.2,375.8 321.2,401.6 303,401.6 303,408 297,408 297,401.6 278.8,401.6 289.8,375.8 283.1,375.8 294.5,347.3 289,347.3"/><polygon points="326,274 341.8,318.9 333.9,318.9 350.3,359.8 340.6,359.8 356.4,396.8 330.3,396.8 330.3,406 321.7,406 321.7,396.8 295.6,396.8 311.4,359.8 301.7,359.8 318.1,318.9 310.2,318.9"/><polygon points="360,312 371.5,344.6 365.7,344.6 377.7,374.4 370.6,374.4 382.1,401.3 363.1,401.3 363.1,408 356.9,408 356.9,401.3 337.9,401.3 349.4,374.4 342.3,374.4 354.3,344.6 348.5,344.6"/><polygon points="842,306 854,340 848,340 860.4,371 853,371 865,399 845.2,399 845.2,406 838.8,406 838.8,399 819,399 831,371 823.6,371 836,340 830,340"/><polygon points="874,264 890.7,311.6 882.4,311.6 899.8,355 889.5,355 906.2,394.2 878.5,394.2 878.5,404 869.5,404 869.5,394.2 841.8,394.2 858.5,355 848.2,355 865.6,311.6 857.3,311.6"/><polygon points="906,320 916.5,349.9 911.3,349.9 922.2,377.2 915.7,377.2 926.2,401.8 908.8,401.8 908.8,408 903.2,408 903.2,401.8 885.8,401.8 896.3,377.2 889.8,377.2 900.7,349.9 895.5,349.9"/></g><g filter="url(#glow)"><circle class="sp" style="animation-delay:0s" cx="512" cy="360" r="2.4" fill="#8be9ff"/><circle class="sp" style="animation-delay:-1.5s" cx="566" cy="334" r="1.8" fill="#f9a8d4"/><circle class="sp" style="animation-delay:-3s" cx="634" cy="352" r="2.2" fill="#fde68a"/><circle class="sp" style="animation-delay:-4.2s" cx="688" cy="326" r="1.8" fill="#8be9ff"/><circle class="sp" style="animation-delay:-2.2s" cx="604" cy="306" r="1.6" fill="#f9a8d4"/><circle class="sp" style="animation-delay:-5s" cx="460" cy="342" r="1.7" fill="#fde68a"/><circle class="sp" style="animation-delay:-0.7s" cx="752" cy="356" r="2.1" fill="#8be9ff"/></g></g>
+<rect x="296" y="74" width="608" height="342" fill="url(#vig)"/>
+<rect x="296" y="74" width="608" height="342" fill="url(#glass)"/>
+</g>
+<rect x="296" y="74" width="608" height="342" rx="6" fill="none" stroke="#fff" stroke-opacity=".06"/>
+<text x="628" y="52" font-size="13" fill="#6b7591" font-family="ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">webcam</text>
+<rect x="582" y="51" width="36" height="14" rx="7" fill="#0c111c" stroke="#2b3550"/>
+<circle cx="600" cy="58" r="4.2" fill="#05070c" stroke="#46557a"/>
+<circle class="led" cx="612.5" cy="58" r="1.8" fill="#5ee7ff"/>
+<g class="a track"><line class="ants" x1="600" y1="476" x2="600" y2="66" stroke="#5ee7ff" stroke-opacity=".5" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round"/></g>
+<g class="a viewer">
+<path d="M452 630C460 584 514 560 600 558C686 560 740 584 748 630Z" fill="#02040a" stroke="url(#rimS)" stroke-width="2.2"/>
+<rect x="578" y="528" width="44" height="40" rx="12" fill="#02040a"/>
+<ellipse cx="553" cy="498" rx="7" ry="12" fill="#02040a"/>
+<ellipse cx="647" cy="498" rx="7" ry="12" fill="#02040a"/>
+<ellipse cx="600" cy="490" rx="46" ry="54" fill="#02040a" stroke="url(#rimH)" stroke-width="2.4"/>
+<g stroke="#5ee7ff" stroke-width="2" fill="none"><circle cx="600" cy="490" r="15" stroke-dasharray="4 4"/><path d="M600 469v7M600 504v7M579 490h7M614 490h7"/></g>
+<circle cx="600" cy="490" r="2.6" fill="#5ee7ff"/>
+<path d="M622 482 654 466" stroke="#5ee7ff" stroke-opacity=".6" stroke-width="1.4"/>
+<text x="660" y="468" font-size="16" font-weight="600" fill="#8be9ff" font-family="ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">tracking your eyes</text>
+</g>
+</svg>
