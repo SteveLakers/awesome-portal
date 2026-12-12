@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Awesome Portal: head-tracked 3D for any large screen</title>
-<meta name="description" content="Awesome Portal is a head-tracked 3D display. A webcam tracks the viewer's eyes and the scene is rendered from that position every frame, so a large screen acts like a window. Planning stage, no code yet.">
+<meta name="description" content="Awesome Portal uses head tracking to make a screen act like a window. The first demo uses a MacBook camera to update the view of a 3D room in real time.">
 <meta name="theme-color" content="#070a14">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://stevelakers.github.io/awesome-portal/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Awesome Portal">
 <meta property="og:title" content="Awesome Portal">
-<meta property="og:description" content="Head-tracked 3D for any large screen. A webcam tracks the viewer's eyes and the scene is rendered from that position every frame.">
+<meta property="og:description" content="The first Awesome Portal demo runs locally in Chrome. A MacBook camera tracks the viewer's eyes as the view of a 3D room changes in real time.">
 <meta property="og:url" content="https://stevelakers.github.io/awesome-portal/">
 <meta property="og:image" content="https://stevelakers.github.io/awesome-portal/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -119,6 +119,7 @@ footer a{color:var(--muted)}
       <span>Awesome Portal</span>
     </a>
     <nav class="nav" aria-label="Sections">
+      <a href="#demo">First demo</a>
       <a href="#how">How it works</a>
       <a href="#modes">Modes</a>
       <a href="#roadmap">Roadmap</a>
@@ -134,14 +135,20 @@ footer a{color:var(--muted)}
 <div class="wrap">
 
   <section class="hero" aria-labelledby="title">
-    <p class="pill"><i aria-hidden="true"></i>Planning stage, no code yet</p>
+    <p class="pill"><i aria-hidden="true"></i>First demo in testing</p>
     <h1 id="title">Awesome <span class="grad">Portal</span></h1>
     <p class="tagline">Head-tracked 3D for any large screen.</p>
     <p class="lede">A webcam tracks the position of the viewer's eyes, and the 3D scene is rendered from that position every frame. When the viewer moves, the image on the screen changes the same way the view through a window would.</p>
     <figure class="art">
       <img src="assets/hero.svg" width="1200" height="630" alt="Illustration of a large screen on a wall showing a landscape with a ringed planet. A viewer stands in front of it, a webcam on the screen tracks their eyes, and the landscape shifts as their head moves.">
-      <figcaption>Concept illustration. There is no working build yet.</figcaption>
+      <figcaption>Concept illustration of the large-screen display.</figcaption>
     </figure>
+  </section>
+
+  <section id="demo" class="prose" aria-labelledby="demo-h">
+    <h2 id="demo-h">First demo</h2>
+    <p>The demo runs locally in Chrome on a MacBook. The built-in camera tracks the viewer's eyes, and the view of a 3D room with four cubes updates in real time. With the camera off, a mouse controls the view.</p>
+    <p>All 435 automated tests pass. Live testing checks whether the room appears to stay in place as the viewer moves side to side or leans closer to the screen and back.</p>
   </section>
 
   <section id="how" class="prose" aria-labelledby="how-h">
@@ -196,7 +203,7 @@ footer a{color:var(--muted)}
       <p>No fixed deadline. Each stage starts after the previous one works.</p>
     </div>
     <ol class="road" role="list">
-      <li class="now"><span class="when">Now</span><h3>Planning</h3><p>Spec, design decisions and tests, before any code.</p></li>
+      <li class="now"><span class="when">Now</span><h3>First demo</h3><p>Testing head tracking and depth on the MacBook screen.</p></li>
       <li><span class="when">v1</span><h3>Window and Portal</h3><p>Runs in a browser on a MacBook connected to a large screen.</p></li>
       <li><span class="when">v2</span><h3>Mirror</h3><p>A 3D scan of the room, shown as a reflection.</p></li>
       <li><span class="when">v3</span><h3>Virtual mirror</h3><p>Body tracking drives an avatar that copies the viewer.</p></li>
@@ -224,7 +231,7 @@ footer a{color:var(--muted)}
 
 <footer>
   <div class="wrap">
-    <span>Awesome Portal is in the planning stage. This page will be updated as work continues.</span>
+    <span>Last updated <time datetime="2026-12-12">December 12, 2026</time></span>
     <a href="https://github.com/SteveLakers/awesome-portal">GitHub</a>
   </div>
 </footer>

@@ -8,9 +8,15 @@ Head-tracked 3D for any large screen.
 
 A webcam tracks the position of the viewer's eyes, and the 3D scene is rendered from that position every frame. When the viewer moves, the image on the screen changes the same way the view through a window would. Any large screen can be used, such as a TV or a monitor.
 
-**Status:** planning stage, no code yet. The image above is a concept illustration.
+**First demo in testing.** The image above is a concept illustration of the large-screen display.
 
 **Website:** [stevelakers.github.io/awesome-portal](https://stevelakers.github.io/awesome-portal/)
+
+## First demo
+
+The demo runs locally in Chrome on a MacBook. The built-in camera tracks the viewer's eyes, and the view of a 3D room with four cubes updates in real time. With the camera off, a mouse controls the view.
+
+All 435 automated tests pass. Live testing checks whether the room appears to stay in place as the viewer moves side to side or leans closer to the screen and back.
 
 ## How it works
 
@@ -48,7 +54,7 @@ All modes use the same tracking and rendering. They differ only in what is shown
 
 No fixed deadline. Each stage starts after the previous one works.
 
-1. Now: planning (spec, design decisions and tests, before any code).
+1. **Now** – Testing head tracking and depth on the MacBook screen.
 2. v1: Window and Portal, running in a browser on a MacBook connected to a large screen.
 3. v2: Mirror.
 4. v3: Virtual mirror.
