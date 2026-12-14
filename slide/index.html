@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0b0d">
+  <title>Awesome Portal · A screen that feels like a window</title>
+  <meta name="description" content="A webcam tracks your head so you can look around objects in 3D without a headset. Awesome Portal is testing this effect on a MacBook.">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #0a0b0d;
+      --paper: #fffaf3;
+      --gold: #ffaf70;
+    }
+    * { box-sizing: border-box }
+    body, h1, p, figure { margin: 0 }
+    body {
+      display: grid;
+      place-items: center;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Size the entire composition together, including on ultrawide screens. */
+    main {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: min(1vw, 2.08vh);
+      font-size: min(1vw, 2.08dvh);
+      width: 100em;
+      height: min(100%, 69em);
+      padding: 4.3em 0 4.5em 5.2em;
+    }
+    .brand, .status { display: flex; align-items: center }
+    .brand {
+      gap: .46em;
+      font-size: 2.12em;
+      font-weight: 600;
+      letter-spacing: -.045em;
+    }
+    .brand svg { width: 1.36em; height: 1.36em; color: var(--gold) }
+    h1 {
+      font-size: 5.85em;
+      line-height: .995;
+      font-weight: 650;
+      letter-spacing: -.059em;
+    }
+    h1 span { display: block }
+    h1 em {
+      display: block;
+      font: italic 1.24em/.97 Georgia, "Times New Roman", serif;
+      letter-spacing: -.056em;
+      color: var(--gold);
+    }
+    .summary {
+      margin-top: 1.21em;
+      max-width: 17.2em;
+      font-size: 1.86em;
+      line-height: 1.36;
+      letter-spacing: -.018em;
+      color: #dadadd;
+      text-wrap: pretty;
+    }
+    .status {
+      gap: .72em;
+      font-size: 1.48em;
+      font-weight: 500;
+      letter-spacing: -.013em;
+    }
+    .status::before {
+      content: "";
+      width: .5em;
+      height: .5em;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 .24em #ffad6d20;
+      margin-left: .24em;
+    }
+    figure {
+      position: absolute;
+      z-index: -1;
+      width: 64em;
+      right: 0;
+      top: 52%;
+      transform: translateY(-50%);
+      mask-image: linear-gradient(to right, transparent, black 9%, black 97%, transparent),
+                  linear-gradient(to bottom, transparent, black 7%, black 86%, transparent);
+      mask-composite: intersect;
+    }
+    figure img { display: block; width: 100%; height: auto }
+    .tracking {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 1px 4px #130d05ba);
+    }
+    @media (max-aspect-ratio: 6/5) {
+      main {
+        font-size: min(1vw, .79vh);
+        font-size: min(1vw, .79dvh);
+        height: min(100%, 195em);
+        padding: 6em 6em 5.5em;
+      }
+      .brand { font-size: 4em }
+      h1 { font-size: 9.4em }
+      h1 span:last-of-type, h1 em { display: inline }
+      .summary { font-size: 3.55em; max-width: 24em; margin-top: .9em }
+      .status { font-size: 3.1em }
+      figure {
+        position: relative;
+        width: 100em;
+        margin-left: -6em;
+        top: auto;
+        transform: none;
+      }
+    }
+    @media (max-aspect-ratio: 2/3) {
+      .brand { font-size: 5em }
+      h1 { font-size: 13.2em }
+      h1 span:last-of-type, h1 em { display: block }
+      .summary { font-size: 4.5em }
+      .status { font-size: 3.9em }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.6">
+        <path d="M4 43V22a18 18 0 0 1 36 0v21" />
+        <path d="M12 43V24a14 14 0 0 1 28 0v19" />
+        <path d="M20 43V26a10 10 0 0 1 20 0v17" />
+      </svg>
+      Awesome Portal
+    </p>
+    <section aria-labelledby="headline">
+      <h1 id="headline"><span>A screen that</span> <span>feels like a</span> <em>window.</em></h1>
+      <p class="summary">A webcam tracks your head so you can look around objects in 3D without a headset.</p>
+    </section>
+    <figure>
+      <img src="concept.webp" width="1402" height="1122" fetchpriority="high"
+        alt="Large-screen concept. A webcam follows a viewer looking through a wall display at a forest, mountains and a ringed planet.">
+      <svg class="tracking" viewBox="0 0 1402 1122" aria-hidden="true">
+        <path d="M820 131L1126 595" stroke="#fff8e9" stroke-width="3" stroke-dasharray="3 13"/>
+        <g stroke="#ffbb7e" stroke-width="3">
+          <circle cx="809" cy="115" r="15"/>
+          <circle cx="809" cy="115" r="5" fill="#ffbb7e" stroke="none"/>
+          <path d="M1140 469h-34q-13 0-13 13v34m221-47h34q13 0 13 13v34
+                   M1140 742h-34q-13 0-13-13v-34m221 47h34q13 0 13-13v-34"/>
+          <circle cx="1133" cy="606" r="10"/>
+          <circle cx="1133" cy="606" r="3" fill="#ffbb7e"/>
+        </g>
+      </svg>
+    </figure>
+    <p class="status">Now testing depth on a MacBook</p>
+  </main>
+  <script>
+    // The slide also works without JavaScript or a fullscreen-capable browser.
+    function toggleFullscreen() {
+      if (!document.fullscreenEnabled) return;
+      const action = document.fullscreenElement
+        ? document.exitFullscreen()
+        : document.documentElement.requestFullscreen();
+      action.catch(() => {}); // A locked-down presentation display may deny the request.
+    }
+    document.addEventListener("keydown", event => {
+      if (event.key.toLowerCase() === "f" && !event.repeat &&
+          !event.metaKey && !event.altKey && !event.ctrlKey) toggleFullscreen();
+    });
+    document.addEventListener("dblclick", toggleFullscreen);
+  </script>
+</body>
+</html>
