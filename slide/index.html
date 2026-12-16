@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf9f5">
-<meta name="description" content="A camera, MediaPipe and Three.js turn a screen into a window. This animated illustration of the setup runs offline without accessing your camera.">
+<meta name="description" content="An illustrated camera setup changes the view as you lean and mirrors your pose with a game character. This animation runs offline without using your camera.">
 <title>Awesome Portal · A window into another world</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='none' stroke='%23007163' stroke-width='4' d='M5 44V22a18 18 0 1 1 36 0v22M13 44V24a14 14 0 1 1 28 0M21 44V26a10 10 0 1 1 20 0'/%3E%3C/svg%3E">
 <style>
@@ -21,24 +21,30 @@
   svg { display:block }
   main {
     font-size:min(1vw,1.7777vh); font-size:min(1vw,1.7777dvh);
-    width:100em; height:min(100%,61em);
+    width:100em; height:56.25em;
     display:grid; grid-template-rows:minmax(0,1fr) 14.2em;
   }
-  .hero { position:relative; display:grid; grid-template-columns:41em 59em; grid-template-rows:auto minmax(0,1fr); min-height:0 }
-  .copy { padding:3.42em 0 0 5.9em; z-index:1 }
-  .brand { display:flex; gap:.4em; align-items:center; font-size:2.48em; font-weight:680; letter-spacing:-.05em; line-height:1.12 }
-  .brand svg { width:1.2em; height:1.2em; color:var(--teal) }
-  h1 { margin-top:.47em; font-size:4.58em; font-weight:700; line-height:1.015; letter-spacing:-.05em }
-  h1 strong { display:block; color:var(--teal); font-weight:inherit }
-  .desk { position:relative; width:48em; align-self:end; margin:0 0 1.6em 4.95em; grid-row:2; grid-column:1 }
-  .computer,.art { width:100%; height:auto; display:block; overflow:hidden }
-  .render-note {
-    position:absolute; top:8%; left:60.85%; width:21.85%; text-align:center;
-    color:var(--teal); pointer-events:none;
+  .hero {
+    position:relative; display:grid; min-height:0;
+    grid-template-columns:27.4em 45.6em 27em;
+    grid-template-rows:minmax(0,1fr) auto;
   }
-  .render-note span { display:block; font-size:1.8em; font-weight:650; line-height:1.07; letter-spacing:-.032em }
-  .render-note svg { width:100%; margin-top:.23em }
-  .scene { position:relative; align-self:end; width:54.2em; margin:0 0 0 2.2em; grid-row:1/3; grid-column:2; aspect-ratio:1000/724 }
+  .copy { padding:3.91em 0 0 2.85em; grid-area:1/1 }
+  .brand { display:flex; gap:.38em; align-items:center; font-size:2.18em; font-weight:680; letter-spacing:-.05em; line-height:1.12 }
+  .brand svg { width:1.2em; height:1.2em; color:var(--teal) }
+  h1 { margin-top:1.16em; font-size:3.66em; font-weight:700; line-height:1.015; letter-spacing:-.05em }
+  h1 strong { display:block; color:var(--teal); font-weight:inherit }
+  .desk { grid-area:2/1; position:relative; width:25.8em; margin:0 0 1.65em 1.65em }
+  .computer,.art,.game { width:100%; height:auto; display:block; overflow:hidden }
+  .computer { overflow:visible }
+  .render-note { position:absolute; bottom:108%; left:47%; transform:translateX(-50%); width:max-content; text-align:center; color:var(--teal); pointer-events:none }
+  .render-note span { display:block; font-size:1.72em; font-weight:650; line-height:1.07; letter-spacing:-.032em }
+  .render-note svg { position:absolute; left:calc(100% + .54em); top:.65em; width:2.92em }
+  .scene,.mirror { position:relative; align-self:end }
+  .scene { grid-area:1/2/3/3; width:45.6em; aspect-ratio:1000/724 }
+  .mirror { grid-area:1/3/3/4; width:25.536em; aspect-ratio:560/724 }
+  .effect { position:absolute; bottom:calc(100% + 1.18em); width:100%; font-size:2.18em; line-height:1.12;
+    text-align:center; color:var(--ink); font-weight:650; letter-spacing:-.04em }
   .controls { position:absolute; top:.8%; right:3.4%; opacity:0; transition:opacity .18s }
   button { font:inherit; background:none; border:0; color:var(--muted); cursor:pointer; padding:.57em; border-radius:50%; touch-action:manipulation }
   button svg { width:1.35em; height:1.35em }
@@ -56,36 +62,37 @@
   .diagram { width:100%; height:10.3em; overflow:visible }
   .arrow { width:3.05em; color:#598781 }
   .arrow svg { width:100% }
-  /* Portrait and square displays stack the two animated views. */
+  /* Portrait and square displays keep the two effects side by side. */
   @media (max-aspect-ratio:6/5) {
-    main { font-size:min(1vw,.92vh); font-size:min(1vw,.92dvh); height:min(100%,121em); grid-template-rows:minmax(0,1fr) 16.5em }
-    .hero { grid-template-columns:55em 45em; grid-template-rows:minmax(0,1fr) 61.6em; align-items:center }
-    .copy { padding:0 0 0 4.3em }
-    .brand { font-size:3.45em }
-    h1 { font-size:6.05em; margin-top:.63em }
-    .desk { grid-row:1; grid-column:2; width:40em; margin:0; align-self:center; justify-self:start }
-    .camera-view { overflow:hidden }
-    .render-note { left:-28%; top:24%; width:34% }
-    .render-note span { font-size:2.42em }
-    .render-note svg { transform:scaleX(-1) }
-    .computer { width:153% }
+    main { font-size:min(1vw,1.06vh); font-size:min(1vw,1.06dvh); height:min(100%,105em); grid-template-rows:minmax(0,1fr) 16em }
+    .hero { grid-template-columns:61.6em 38.4em; grid-template-rows:minmax(0,1fr) 51em; align-items:center }
+    .copy { padding:0 0 0 5.1em }
     #cable { display:none }
-    .scene { width:85em; margin:0 auto; grid-column:1/3; grid-row:2 }
+    .brand { font-size:3.5em }
+    h1 { font-size:6.14em; margin-top:.5em }
+    .desk { grid-area:1/2; width:31em; margin:4em 0 0; justify-self:start }
+    .render-note span { font-size:2.35em }
+    .render-note svg { width:3.6em; left:calc(100% + .7em) }
+    .scene { grid-area:2/1; width:61.6em; margin-left:1.6em }
+    .mirror { grid-area:2/2; width:34.496em; margin-left:1.6em }
+    .effect { font-size:2.92em; bottom:calc(100% + .44em) }
     .controls { font-size:1.65em; top:.1% }
     .flow { padding:0 2em }
+    .diagram { height:12em }
   }
   @media (max-aspect-ratio:3/4) {
-    main { font-size:min(1vw,.56vh); font-size:min(1vw,.56dvh); height:min(100%,209em); grid-template-rows:minmax(0,1fr) 42em }
-    .hero { grid-template-columns:1fr; grid-template-rows:minmax(0,7fr) minmax(40em,10fr) 71em }
-    .copy { padding:2.4em 0 .4em; text-align:center }
-    .brand { justify-content:center; font-size:6.05em }
-    h1 { font-size:6.5em; margin-top:.5em }
+    main { font-size:min(1vw,.65vh); font-size:min(1vw,.65dvh); height:min(100%,176em); grid-template-rows:minmax(0,1fr) 42em }
+    .hero { grid-template-rows:minmax(0,3fr) minmax(0,5fr) 55em }
+    .copy { grid-area:1/1/2/3; padding:2em 0 0; text-align:center }
+    .brand { justify-content:center; font-size:5.3em }
+    h1 { font-size:6.54em; margin-top:.53em }
     h1 strong { display:inline }
-    .desk { width:58.5em; grid-column:1; grid-row:2; justify-self:center }
-    .render-note { left:94%; width:36%; top:18% }
-    .render-note span { font-size:3.22em }
-    .render-note svg { transform:none }
-    .scene { width:98em; grid-row:3; grid-column:1 }
+    .desk { grid-area:2/1/3/3; justify-self:center; width:51em; margin:5em 0 0 }
+    .render-note span { font-size:3.4em }
+    .render-note svg { width:5.8em; left:calc(100% + 1.1em) }
+    .scene { grid-area:3/1 }
+    .mirror { grid-area:3/2 }
+    .effect { font-size:3.6em; bottom:calc(100% + .61em) }
     .controls { font-size:2.65em }
     .flow { grid-template-columns:repeat(20,1fr); grid-template-rows:18.5em 18.5em; align-content:center; padding:0 3em }
     .diagram { height:16em }
@@ -120,9 +127,9 @@
     </div>
     <figure class="desk">
       <div class="camera-view">
-        <svg class="computer" viewBox="0 0 800 332" role="img" aria-labelledby="macTitle macDesc">
+        <svg class="computer" viewBox="0 0 522 332" role="img" aria-labelledby="macTitle macDesc">
           <title id="macTitle">Spare MacBook processing the camera view</title>
-          <desc id="macDesc">The simulated camera view is mirrored. The viewer leans, rises and dips. Mint marks follow the eyes. Orange dots follow the shoulders, elbows, wrists and hips. The MacBook renders the scene from the viewer’s eye position and sends it to the connected display.</desc>
+          <desc id="macDesc">The simulated camera view is mirrored. The viewer leans, rises and dips. Mint marks follow the eyes. Orange dots follow the shoulders, elbows, wrists and hips. The MacBook renders the landscape from the viewer’s eye position and uses the same pose to animate the player on the second screen.</desc>
           <defs>
             <linearGradient id="case" x2="0" y2="1">
               <stop stop-color="#c8d8d8"/><stop offset=".54" stop-color="#a3b8bc"/><stop offset="1" stop-color="#647e86"/>
@@ -160,9 +167,9 @@
             </pattern>
           </defs>
           <g id="cable" fill="none" stroke="#48656a" stroke-width="5" stroke-linecap="round">
-            <path d="M490 303H590Q628 303 628 262V213Q628 187 656 187H795"/>
+            <path d="M490 303H522Q535 303 535 289V243Q535 228 552 228H562"/>
             <path d="M490 303h31" stroke="#18323d" stroke-width="10"/>
-            <path d="M522 303h12" stroke-width="6"/>
+            <path d="M522 303h4" stroke-width="6"/>
           </g>
           <ellipse cx="261" cy="316" rx="249" ry="10" fill="#1b4047" opacity=".09"/>
           <rect x="43" y="4" width="436" height="302" rx="18" fill="#526e77"/>
@@ -236,15 +243,16 @@
       </div>
       <figcaption class="render-note">
         <span>Real-time rendering</span>
-        <svg viewBox="0 0 140 66" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M71 5C71 32 51 47 6 47M20 33 6 47 20 61"/>
+        <svg viewBox="0 0 80 68" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 7C53 5 70 26 59 60M48 39 59 60 78 44"/>
         </svg>
       </figcaption>
     </figure>
     <figure class="scene">
+      <figcaption class="effect">Head tracking</figcaption>
       <svg class="art" viewBox="0 0 1000 724" role="img" aria-labelledby="sceneTitle sceneDesc">
         <title id="sceneTitle">How a head-tracked display changes the view</title>
-        <desc id="sceneDesc">A viewer leans sideways, rises with a raised hand and bends their knees in front of a fixed screen. A dotted line connects the camera to the tracked head. The distant sun shifts farther than the nearby trees, revealing what was hidden. This is an illustration. It does not use your camera.</desc>
+        <desc id="sceneDesc">A viewer leans sideways, bends their knees and raises each hand in turn in front of a fixed screen. A dotted line connects the camera to the tracked head. The distant sun shifts farther than the nearby trees, revealing what was hidden. This is an illustration. It does not use your camera.</desc>
         <defs>
           <linearGradient id="sky" x2="0" y2="1">
             <stop stop-color="#8ac9d0"/><stop offset=".51" stop-color="#ffebbf"/><stop offset=".78" stop-color="#ffbb78"/>
@@ -409,6 +417,187 @@
           <svg class="play" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 3V21L21 12Z"/></svg>
         </button>
       </div>
+    </figure>
+    <figure class="mirror">
+      <figcaption class="effect">Body tracking</figcaption>
+      <svg class="game" viewBox="0 0 560 724" role="img" aria-labelledby="gameTitle gameDesc">
+        <title id="gameTitle">A game character mirrors the viewer</title>
+        <desc id="gameDesc">On the second screen, a human game character in an orange jacket leans, crouches and raises each hand in sync with the viewer. This is a simulated example of body tracking.</desc>
+        <defs>
+          <linearGradient id="dusk" x2="0" y2="1">
+            <stop stop-color="#414ca4"/><stop offset=".36" stop-color="#8d87ea"/><stop offset=".72" stop-color="#ffd1b5"/><stop offset="1" stop-color="#ff888b"/>
+          </linearGradient>
+          <linearGradient id="turf" x2="0" y2="1">
+            <stop stop-color="#c0ff93"/><stop offset=".4" stop-color="#66e3ac"/><stop offset="1" stop-color="#2cbcb0"/>
+          </linearGradient>
+          <linearGradient id="jacketColor" x2=".2" y2="1">
+            <stop stop-color="#ffb43c"/><stop offset=".5" stop-color="#ff7d27"/><stop offset="1" stop-color="#ec5023"/>
+          </linearGradient>
+          <linearGradient id="playerHair" x2="0" y2="1">
+            <stop stop-color="#2e4e72"/><stop offset="1" stop-color="#18253d"/>
+          </linearGradient>
+          <path id="spark" d="M0-13Q2-2 10 0Q2 2 0 13Q-2 2-10 0Q-2-2 0-13Z"/>
+          <g id="life" stroke-linejoin="round">
+            <path d="M0 14-13 1C-22-9-7-20 0-10C7-20 22-9 13 1Z" fill="#ff5f67" stroke="#352453" stroke-width="4.5"/>
+            <path d="M-12-4Q-11-9-6-8" fill="none" stroke="#ffe7ca" stroke-width="3.6" stroke-linecap="round"/>
+          </g>
+          <g id="gem" stroke-linejoin="round">
+            <path d="M0-24 16 0 0 24-16 0Z" fill="#ffac45" stroke="#593882" stroke-width="4"/>
+            <path d="M-15 0 0-22 14 0Z" fill="#fff692"/>
+            <path d="M0-21 6 0 0 21-6 0Z" fill="#ffda4e"/>
+            <path d="M-14 0 0-22-6 0Z" fill="#fff"/>
+          </g>
+          <g id="island">
+            <path d="M-54 0H55L45 19H36L25 42 11 47 0 64-9 49-26 42-30 29-45 22Z" fill="#50478f"/>
+            <path d="M3 8 30 9 18 39 5 48 10 27-3 21-10 37-22 26-21 13-33 25-41 9Z" fill="#7961bc"/>
+            <path d="M-57 7Q-58-11-36-10H31Q54-10 57 7L46 7 39 16 32 9 23 11 17 26 5 16-4 12-15 17-27 9-45 13Z" fill="#1798a2"/>
+            <path d="M-56 3Q-50-14-24-12L-28-22-15-12-11-27-6-12H27Q52-10 55 2L21-1 13 6-5 2-18 7-27 2Z" fill="#81f7b9"/>
+          </g>
+          <path id="spruce" d="M0-100 17-62 8-63 25-35 13-38 34 0H-33L-15-38-25-35-9-63-16-61Z"/>
+          <g id="blooms">
+            <path d="M4 23Q-17-8-29 2Q-27 14 4 23M3 22Q7-11 29-15Q32 5 3 22" fill="#138a82"/>
+            <path d="M1 21-4-9" stroke="#125e72" stroke-width="4"/>
+            <path d="M-4-18C-10-38-27-23-15-15C-37-12-24 4-12-5C-16 12 5 9 1-5C15 3 19-21 4-14C10-30-5-33-4-18" fill="#fffde1"/>
+            <circle cx="-5" cy="-12" r="7" fill="#ffb548"/>
+          </g>
+          <clipPath id="mirrorGlass"><rect width="508" height="508" rx="8"/></clipPath>
+        </defs>
+        <ellipse cx="280" cy="683" rx="177" ry="8" fill="#122832" opacity=".09"/>
+        <path d="M232 600H328L338 661H222Z" fill="#29434f"/>
+        <path d="M232 608H328L331 629H229Z" fill="#132b37"/>
+        <path d="M165 658H395L433 672Q434 681 420 681H140Q126 681 127 672Z" fill="#122832"/>
+        <path d="M166 658H394L433 672H127Z" fill="#4b6973"/>
+        <rect x="10" y="69" width="540" height="540" rx="23" fill="url(#bezel)"/>
+        <rect x="24" y="83" width="512" height="512" rx="10" fill="#0d2026"/>
+        <g transform="translate(26 85)">
+          <g id="level" clip-path="url(#mirrorGlass)">
+            <rect width="508" height="508" fill="url(#dusk)"/>
+            <g fill="#fff9e1">
+              <use href="#spark" x="69" y="115"/><use href="#spark" x="406" y="59"/>
+              <use href="#spark" x="334" y="105"/><use href="#spark" x="472" y="135"/>
+              <use href="#spark" x="106" y="194"/>
+              <path d="M28 143h4v4h-4zM104 73h5v5h-5zM236 32h5v5h-5zM368 148h5v5h-5ZM151 132h4v4h-4ZM457 45h6v6h-6zM441 106h5v5h-5zM304 48h4v4h-4Z"/>
+            </g>
+            <g fill="#f5ddff" opacity=".72">
+              <path d="M0 153Q29 145 47 163Q78 162 88 177H0ZM508 104Q492 89 462 99Q452 77 426 84Q412 70 397 86Q372 83 365 101H446Z"/>
+              <path d="M0 255Q28 239 58 254Q88 216 114 243Q154 236 172 267H0ZM508 202Q481 180 465 200Q437 166 410 214Q377 193 351 223H508Z"/>
+            </g>
+            <path d="M0 257 51 329 119 234 173 294 273 194 400 330 506 210 515 433H0Z" fill="#a787d8"/>
+            <path d="M84 284 119 234 152 271 125 260 117 275 111 264ZM445 281 506 210 510 248 492 247 463 274 466 262Z" fill="#fee5f4"/>
+            <path d="M0 308 104 350 184 312 296 335 417 265 508 337V458H0Z" fill="#7365b9"/>
+            <g fill="#51498f">
+              <use href="#spruce" transform="translate(66 417) scale(.93)"/><use href="#spruce" transform="translate(134 425) scale(.76)"/>
+              <use href="#spruce" transform="translate(392 418) scale(1.18)"/><use href="#spruce" transform="translate(470 428) scale(1.09)"/>
+            </g>
+            <g fill="#2a3770">
+              <use href="#spruce" transform="translate(6 437) scale(1.52)"/><use href="#spruce" transform="translate(104 459) scale(.94)"/>
+              <use href="#spruce" transform="translate(441 449) scale(1.06)"/><use href="#spruce" transform="translate(501 451) scale(1.83)"/>
+            </g>
+            <use href="#island" transform="translate(27 264) scale(.96)"/>
+            <use href="#island" transform="translate(476 213) scale(.82)"/>
+            <g id="pickups">
+              <use href="#gem" x="41" y="212"/>
+              <use href="#gem" x="467" y="165"/>
+            </g>
+            <path d="M0 453H508V508H0Z" fill="#275277"/>
+            <path d="M0 447H508V480L481 472 465 491 436 479 413 508 396 486 367 494 339 472 320 488 312 475 284 483 263 474 237 498 213 486 199 507 178 484 165 495 146 475 113 491 98 480 72 508 59 483 35 491 31 475 0 487Z" fill="#148981"/>
+            <path d="M0 423Q246 405 508 423V468L479 466 454 475 433 465 396 473 375 465 339 469 314 462 280 474 251 466 218 473 194 465 159 476 137 463 104 473 63 465 48 471 18 463 0 472Z" fill="url(#turf)"/>
+            <path d="M0 424Q246 405 508 424" fill="none" stroke="#ecffac" stroke-width="7"/>
+            <path d="M53 447h46m306 6h23M89 459h22m240-32h37m-302 1h22m125 30h33" fill="none" stroke="#b2ffd1" stroke-width="5" stroke-linecap="round"/>
+            <use href="#blooms" transform="translate(27 414) scale(.9)"/>
+            <use href="#blooms" transform="translate(482 427) scale(-1 1)"/>
+            <use href="#blooms" transform="translate(447 414) scale(.66)"/>
+            <ellipse cx="254" cy="451" rx="143" ry="13" opacity=".42" fill="#136583"/>
+            <use href="#life" x="33" y="33"/><use href="#life" x="73" y="33"/><use href="#life" x="113" y="33"/>
+            <!-- The adventurer is built around the same joints as the camera view. -->
+            <defs>
+              <g id="sneaker" stroke="#15233f" stroke-width="6" stroke-linejoin="round">
+                <path d="M-24-33H23L26-16Q54-12 54 10Q54 19 44 19H-22Q-31 15-25-2Z" fill="#12607c"/>
+                <path d="M-24-15-12-5 11-13 26-17Q44-14 49-5L38 8H-25Z" fill="#19ceb9" stroke="none"/>
+                <path d="M14 4Q28-8 44-8Q54-4 54 10H12Z" fill="#fff2ce" stroke="none"/>
+                <path d="M-28 7Q13 13 54 5L55 16Q51 23 42 23H-21Q-30 23-28 7Z" fill="#fff7d9"/>
+                <path d="M-26-37H26V-21H-26Z" fill="#ff8f38"/>
+                <path d="M4-17 21-13M-2-9 11-6" stroke="#fffddc" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g id="glove" stroke="#1b2340" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M-17 6Q-19-5-29-16L-38-29Q-44-39-37-42Q-32-45-23-34L-26-54Q-28-63-21-64Q-15-65-14-60L-10-43-11-65Q-11-73-4-73Q2-73 2-65L3-44 8-61Q10-67 16-65Q22-64 20-56L16-38 23-49Q28-56 33-52Q37-49 33-41L28-26Q26-9 18 0L17 9Z" fill="#ffbb81" stroke-width="5.5"/>
+                <path d="M-14-35Q-2-21-7-16M2-35 7-39M15-34 20-36" stroke="#cf6c42" fill="none" stroke-width="3.5"/>
+                <path d="M-17 3-27-11-16-21Q-5-15 2-23L16-29 27-24 20 3Z" fill="#245278" stroke-width="5"/>
+                <path d="M-7-9 8-13" stroke="#b6fff1" stroke-width="4"/>
+                <path d="M-25-1H24L26 16H-27Z" fill="#19c5b1" stroke-width="6"/>
+                <path d="M-17 5H-7" stroke="#a0fff1" stroke-width="5"/>
+              </g>
+              <g id="playerEye" stroke-linejoin="round">
+                <path d="M-22-2C-19-22 10-25 20-8L18 11C8 23-14 23-21 11Z" fill="#fffcf3"/>
+                <ellipse rx="14" ry="18.5" fill="#1c243c"/>
+                <path d="M-11 5Q0 10 11 5Q9 16 0 16Q-9 16-11 5Z" fill="#1bbdb7"/>
+                <circle cx="-5" cy="-7" r="5.7" fill="white"/>
+                <circle cx="5" cy="7" r="2.6" fill="#d7fffa"/>
+                <path d="M-22 3Q-21-18-3-18Q14-19 19-7" stroke="#211d32" stroke-width="5" fill="none" stroke-linecap="round"/>
+              </g>
+            </defs>
+            <g id="player" stroke-linejoin="round" stroke-linecap="round">
+              <g id="trousers" stroke-linecap="round" fill="none">
+                <path id="strides" d="M214.6 328.3 172.4 377.5 189 429M293.4 328.3 335.6 377.5 319 429"/>
+                <use href="#strides" stroke="#1a2542" stroke-width="54"/>
+                <use href="#strides" stroke="#2d4364" stroke-width="41"/>
+                <use href="#strides" stroke="#3d5c7c" stroke-width="12" transform="translate(0 -9)"/>
+              </g>
+              <use id="shoeL" href="#sneaker" transform="translate(189 429) scale(-1 1)"/>
+              <use id="shoeR" href="#sneaker" transform="translate(319 429)"/>
+              <g fill="none">
+                <path id="playerSleeves" d="M194.9 223.2 157.6 269.5 153.3 317.6M313.1 223.2 350.4 269.5 354.7 317.6"/>
+                <use href="#playerSleeves" stroke="#29243d" stroke-width="52"/>
+                <use href="#playerSleeves" stroke="#ea602c" stroke-width="40"/>
+                <use href="#playerSleeves" stroke="#ff9839" stroke-width="28" transform="translate(0 -5)"/>
+              </g>
+              <g id="jacket" transform="translate(254 328)">
+                <path d="M-47-113Q-80-108-64-69L-58-48-67-6Q-38 8 0 8Q38 8 67-6L58-48 64-69Q80-108 47-113Z" fill="url(#jacketColor)" stroke="#1c233d" stroke-width="7"/>
+                <path d="M-55-28-38-54-50-50-53-87Q-36-72-15-71L-8-64-23-51-32-31ZM53-83 42-51 52-43 39-32 55-22 51-60Z" fill="#cf4726"/>
+                <path d="M-34-42-51-29M36-42 53-29" stroke="#7f352e" stroke-width="6"/>
+                <path d="M-63-21Q0-8 63-21L65-3Q0 17-65-3Z" fill="#1c4163" stroke="#18213e" stroke-width="5"/>
+                <path d="M-17-12V2H17V-12Z" fill="#37d4b6" stroke="#14243c" stroke-width="4"/>
+                <path d="M0-74V-17" stroke="#a14229" stroke-width="6"/>
+                <path d="M-44-122Q-81-130-84-99Q-85-70-32-57L0-69 33-57Q85-70 84-99Q81-130 44-122Z" fill="#e95424" stroke="#1b233d" stroke-width="6"/>
+                <path d="M-75-103Q-72-77-36-70L-16-76Q-47-77-75-103ZM75-103Q72-77 36-70L16-76Q47-77 75-103Z" fill="#ffad45"/>
+                <path d="M-58-116-46-90 0-62 46-90 58-116Z" fill="#173750" stroke="#1c233d" stroke-width="5"/>
+                <path d="M-40-106Q0-89 40-106V-91L0-71-40-91Z" fill="#20d4b8"/>
+                <path d="M-24-69V-45M24-69V-45" stroke="#ffebbb" stroke-width="5"/>
+                <path d="M0-78 15-63 0-48-15-63Z" fill="#ffe360" stroke="#352538" stroke-width="4"/>
+                <path d="M0-69 6-63 0-57-6-63Z" fill="#f18b27"/>
+              </g>
+              <g id="playerHead" transform="translate(254 162)">
+                <!-- The game character wears the same orange hoodie as the viewer. -->
+                <path d="M-77 26-89 34-88 10-102 14-95-7Q-115-54-88-70L-99-79-76-80Q-59-108-30-103L-37-115-7-110Q13-125 34-111L31-102Q72-108 83-76L99-81 91-62Q113-49 98-10L103 10 88 6 88 30 75 22Z" fill="#182844" stroke="#141932" stroke-width="7"/>
+                <path d="M-76-7C-104-28-107 13-87 22L-70 26ZM76-7C104-28 107 13 87 22L70 26Z" fill="#efa065" stroke="#252037" stroke-width="6"/>
+                <path d="M-89 0-83 9M89 0 83 9" stroke="#b44831" stroke-width="5"/>
+                <path d="M-79-38Q-76-90 0-88Q76-90 79-38L74 16Q72 50 22 65Q0 73-22 65Q-72 50-74 16Z" fill="#ffac72" stroke="#211d34" stroke-width="7"/>
+                <path d="M-71-23-66 10Q-64 35-36 47Q-7 63 21 58Q-4 69-25 60Q-68 46-70 16ZM51-26 68-45 71 12 65 30 64 4Z" fill="#e17b50"/>
+                <path d="M-69-37Q0-54 70-37L73-19Q17-43-51-28L-68-15Z" fill="#db7747"/>
+                <path d="M-84-32Q-4-57 83-34L88-57Q32-92-88-61Z" fill="#15bda9" stroke="#17243b" stroke-width="6"/>
+                <path d="M-84-44-50-52M55-51 78-47" fill="none" stroke="#8fffe1" stroke-width="5"/>
+                <path d="M-84-20Q-77-33-64-36L-70 0-78-8ZM84-20Q77-33 64-36L70 0 78-8Z" fill="#192740"/>
+                <path d="M-94-62Q-92-70-79-73L-88-80-66-82Q-53-99-27-99L-34-111-4-103Q12-116 29-110L20-98Q55-107 79-73L89-75 83-55Q46-48 32-66Q25-47-8-35L-3-49Q-26-30-57-31L-43-47Q-73-46-94-62Z" fill="url(#playerHair)" stroke="#161c35" stroke-width="6"/>
+                <path d="M-64-69Q-48-93-13-88L-22-96Q-1-96 12-87L22-92Q17-69-23-56L-10-71Q-36-60-54-61L-37-74ZM36-88Q63-89 72-66Q63-75 54-74L60-68Q47-69 36-88Z" fill="#3d648a"/>
+                <path d="M-61-74Q-45-90-4-82L-28-79-20-87Q-40-83-61-74Z" fill="#72a8ba"/>
+                <path d="M-51-23Q-37-29-21-21M51-23Q37-29 21-21" stroke="#302238" stroke-width="6.5" fill="none"/>
+                <g id="playerEyes">
+                  <use href="#playerEye" x="-34"/><use href="#playerEye" x="34"/>
+                </g>
+                <g fill="#f1825f">
+                  <ellipse cx="-53" cy="23" rx="12" ry="5"/><ellipse cx="53" cy="23" rx="12" ry="5"/>
+                </g>
+                <path d="M-3 10-7 18 2 20" fill="none" stroke="#c0643e" stroke-width="4"/>
+                <path d="M-24 30Q0 36 24 29Q20 51 1 51Q-18 51-24 30Z" fill="#5b2637" stroke="#4e2130" stroke-width="4"/>
+                <path d="M-19 33Q0 37 19 32L16 38H-15Z" fill="#fffcf6"/>
+                <path d="M-11 46Q-2 39 12 45Q2 53-11 46Z" fill="#ff8891"/>
+              </g>
+              <use id="gloveL" href="#glove" transform="translate(153.3 317.6) rotate(-174.9) scale(-.8 .8)"/>
+              <use id="gloveR" href="#glove" transform="translate(354.7 317.6) rotate(174.9) scale(.8)"/>
+            </g>
+          </g>
+        </g>
+      </svg>
     </figure>
   </section>
   <ol class="flow" role="list" aria-label="From camera to screen">
@@ -588,9 +777,11 @@
     const knee = [hip[0]+(vx*along+vy*outward)/length, hip[1]+(vy*along-vx*outward)/length];
     return {hip,knee,ankle};
   }
-  function arm(sign, shoulder, lean, lift, reach) {
-    const raise = sign > 0 ? reach : 0;
-    const upper = (24 + 36*raise - 8*sign*lean - 8*lift) * radians;
+  function arm(sign, shoulder, lean, lift) {
+    // Alternate hands at the top and bottom of the same rise-and-dip cycle.
+    const reach = Math.max(0,Math.min(1,(sign*lift-.12)/.8));
+    const raise = reach*reach*(3-2*reach);
+    const upper = (24 + (45+8*lift)*raise - 8*sign*lean - 8*lift) * radians;
     const fore = (12 + 155*raise - 9*sign*lean) * radians;
     const elbow = [shoulder[0]+sign*185*Math.sin(upper), shoulder[1]+185*Math.cos(upper)];
     // The forearm swings forward toward the screen as the hand lifts.
@@ -602,11 +793,10 @@
     const tilt = 11.5*lean, neck = -8*lean, a = tilt*radians, b = (tilt+neck)*radians;
     const root = [500+hip,960+offsetY], sin = Math.sin(a), cos = Math.cos(a);
     const eye = [root[0]+372*sin+84*Math.sin(b),root[1]-372*cos-84*Math.cos(b)];
-    const reach = Math.max(0,Math.min(1,(lift-.12)/.88));
     function side(sign) {
       const shoulder = [root[0]+sign*162*cos+288*sin,root[1]+sign*162*sin-288*cos];
       const pelvicJoint = [root[0]+sign*108,root[1]];
-      return {...arm(sign,shoulder,lean,lift,reach*reach*(3-2*reach)),...leg(sign,pelvicJoint)};
+      return {...arm(sign,shoulder,lean,lift),...leg(sign,pelvicJoint)};
     }
     return {eye,tilt,neck,left:side(-1),right:side(1),
       bodyTransform:'translate(' + hip + ' ' + offsetY + ') rotate(' + tilt + ' 500 960)',
@@ -650,6 +840,44 @@
     poseDots.forEach((node,i)=>moveTo(node,p[i]));
   }
 
+  // Retarget the mirrored camera pose to a shorter, large-headed game character.
+  const jacket = byId('jacket'), playerHead = byId('playerHead');
+  const playerEyes = byId('playerEyes'), pickups = byId('pickups');
+  const sleeves = byId('playerSleeves'), strides = byId('strides');
+  const gloves = [byId('gloveL'),byId('gloveR')], shoes = [byId('shoeL'),byId('shoeR')];
+  function mirrorPose({left,right,eye,tilt,neck}) {
+    const scale = .365, center = 254, floor = 429;
+    const x = u => center + scale*(u-500);
+    const y = v => 294 + scale*(v-866);
+    const at = (u,v,a) => 'translate('+u+' '+v+') rotate('+a+')';
+    const hipX = x((left.hip[0]+right.hip[0])/2), hipY = y(left.hip[1]);
+    transform(jacket,at(hipX,hipY,tilt));
+    transform(playerHead,at(x(eye[0]),y(eye[1]),tilt+neck));
+    const phase = elapsed * 2 * Math.PI / period;
+    transform(pickups,'translate(0 '+(6*Math.sin(phase*3))+')');
+    // Decorative motion uses the same clock so the entire game pauses together.
+    const blink = Math.max(0,1-8*Math.abs(Math.cos(phase+.36)));
+    transform(playerEyes,'scale(1 '+(1-.94*blink)+')');
+    let sleevesPath = '', legsPath = '';
+    [left,right].forEach(({shoulder,elbow,wrist,hip,knee,ankle},i)=>{
+      const flip = i ? '' : ' scale(-1 1)';
+      // Shorten the arms for the cartoon proportions and keep the wave away from the face.
+      const sx = x(shoulder[0]), sy = y(shoulder[1]);
+      const ex = sx+.45*(elbow[0]-shoulder[0]), ey = sy+.28*(elbow[1]-shoulder[1]);
+      const wx = ex+.38*(wrist[0]-elbow[0]), wy = ey+.30*(wrist[1]-elbow[1]);
+      const angle = Math.atan2(wx-ex,ey-wy)/radians;
+      sleevesPath += stroke([[sx,sy],[ex,ey],[wx,wy]]);
+      transform(gloves[i],at(wx,wy,angle)+' scale(.8)'+flip);
+      // Fit the shorter legs between each hip and a planted shoe.
+      const bend = (knee[1]-hip[1])/(ankle[1]-hip[1]);
+      const joint = [x(knee[0]),hipY+(floor-hipY)*bend];
+      legsPath += stroke([[x(hip[0]),hipY],joint,[x(ankle[0]),floor]]);
+      transform(shoes[i],at(x(ankle[0]),floor,0)+flip);
+    });
+    sleeves.setAttribute('d',sleevesPath);
+    strides.setAttribute('d',legsPath);
+  }
+
   function track(body,dx,dy) {
     const {eye,bodyTransform,neckTransform,tilt,neck,left,right} = body;
     transform(viewer,bodyTransform);
@@ -665,6 +893,7 @@
     sleeve(left,0);
     sleeve(right,1);
     bodyPreview(body);
+    mirrorPose(body);
   }
 
   // Isometric plot of the eye sample and its projections onto the three axes.
@@ -758,8 +987,8 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const motion = byId('motion');
   const period = 8000;
-  // Start with the sun behind the pine so the first lean reveals it.
-  let elapsed = reduced.matches ? period * .88 : period * .77;
+  // Open on a matching raised hand, including in reduced-motion mode.
+  let elapsed = period * .935;
   let previous, frame, playing;
   function render() {
     const angle = elapsed * 2 * Math.PI / period;
