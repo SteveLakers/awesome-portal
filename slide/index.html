@@ -1,198 +1,809 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0a0b0d">
-  <title>Awesome Portal · A screen that feels like a window</title>
-  <meta name="description" content="A webcam tracks your head so you can look around objects in 3D without a headset. Awesome Portal is testing this effect on a MacBook.">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <style>
-    :root {
-      color-scheme: dark;
-      --ink: #0a0b0d;
-      --paper: #fffaf3;
-      --gold: #ffaf70;
-    }
-    * { box-sizing: border-box }
-    html, body {
-      overflow: hidden;
-      overflow: clip;
-      overscroll-behavior: none;
-      -webkit-text-size-adjust: 100%;
-    }
-    body, h1, p, figure { margin: 0 }
-    body {
-      display: grid;
-      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-      place-items: center;
-      height: 100vh;
-      height: 100dvh;
-      background: var(--ink);
-      color: var(--paper);
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    /* Size the entire composition together, including on ultrawide screens. */
-    main {
-      position: relative;
-      isolation: isolate;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      /* Keep the bottom of the illustration inside the viewport at 52% + half its height. */
-      font-size: min(1vw, 1.85vh);
-      font-size: min(1vw, 1.85dvh);
-      width: 100em;
-      height: min(100%, 69em);
-      padding: 4.3em 0 4.5em 5.2em;
-    }
-    .brand, .status { display: flex; align-items: center }
-    .brand {
-      gap: .46em;
-      font-size: 2.12em;
-      font-weight: 600;
-      letter-spacing: -.045em;
-    }
-    .brand svg { width: 1.36em; height: 1.36em; color: var(--gold) }
-    h1 {
-      font-size: 5.85em;
-      line-height: .995;
-      font-weight: 650;
-      letter-spacing: -.059em;
-    }
-    h1 span { display: block }
-    h1 em {
-      display: block;
-      font: italic 1.24em/.97 Georgia, "Times New Roman", serif;
-      letter-spacing: -.056em;
-      color: var(--gold);
-    }
-    .summary {
-      margin-top: 1.21em;
-      max-width: 17.2em;
-      font-size: 1.86em;
-      line-height: 1.36;
-      letter-spacing: -.018em;
-      color: #dadadd;
-      text-wrap: pretty;
-    }
-    .status {
-      gap: .72em;
-      font-size: 1.48em;
-      font-weight: 500;
-      letter-spacing: -.013em;
-    }
-    .status::before {
-      content: "";
-      width: .5em;
-      height: .5em;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 0 .24em #ffad6d20;
-      margin-left: .24em;
-    }
-    figure {
-      position: absolute;
-      z-index: -1;
-      width: 64em;
-      right: 0;
-      top: 52%;
-      transform: translateY(-50%);
-      mask-image: linear-gradient(to right, transparent, black 9%, black 97%, transparent),
-                  linear-gradient(to bottom, transparent, black 7%, black 86%, transparent);
-      mask-composite: intersect;
-    }
-    figure img { display: block; width: 100%; height: auto }
-    .tracking {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      filter: drop-shadow(0 1px 4px #130d05ba);
-    }
-    @media (max-aspect-ratio: 6/5) {
-      main {
-        font-size: min(1vw, .68vh);
-        font-size: min(1vw, .68dvh);
-        height: min(100%, 195em);
-        padding: 6em 6em 5.5em;
-      }
-      .brand { font-size: 4em }
-      h1 { font-size: 9.4em }
-      h1 span:last-of-type, h1 em { display: inline }
-      .summary { font-size: 3.55em; max-width: 24em; margin-top: .9em }
-      .status { font-size: 3.1em }
-      figure {
-        position: relative;
-        width: 100em;
-        margin-left: -6em;
-        top: auto;
-        transform: none;
-      }
-    }
-    @media (max-aspect-ratio: 2/3) {
-      /* Reserve space for the third headline line and the larger caption. */
-      main {
-        font-size: min(1vw, .565vh);
-        font-size: min(1vw, .565dvh);
-      }
-      .brand { font-size: 5em }
-      h1 { font-size: 13.2em }
-      h1 span:last-of-type, h1 em { display: block }
-      .summary { font-size: 4.5em }
-      .status { font-size: 3.9em }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f5">
+<meta name="description" content="A camera, MediaPipe and Three.js turn a screen into a window. This animated illustration of the setup runs offline without accessing your camera.">
+<title>Awesome Portal · A window into another world</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='none' stroke='%23007163' stroke-width='4' d='M5 44V22a18 18 0 1 1 36 0v22M13 44V24a14 14 0 1 1 28 0M21 44V26a10 10 0 1 1 20 0'/%3E%3C/svg%3E">
+<style>
+  :root { --paper:#faf9f5; --ink:#112e36; --teal:#006f62; --muted:#405b60; --rule:#c8d6d2 }
+  * { box-sizing:border-box }
+  html,body { margin:0; overflow:hidden; overflow:clip; overscroll-behavior:none; -webkit-text-size-adjust:100% }
+  body {
+    background:var(--paper); color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    display:grid; place-items:center; grid-template:minmax(0,1fr) / minmax(0,1fr);
+    height:100vh; height:100dvh; -webkit-font-smoothing:antialiased
+  }
+  h1,p,ol,figure { margin:0 }
+  svg { display:block }
+  main {
+    font-size:min(1vw,1.7777vh); font-size:min(1vw,1.7777dvh);
+    width:100em; height:min(100%,61em);
+    display:grid; grid-template-rows:minmax(0,1fr) 14.2em;
+  }
+  .hero { position:relative; display:grid; grid-template-columns:41em 59em; grid-template-rows:auto minmax(0,1fr); min-height:0 }
+  .copy { padding:3.42em 0 0 5.9em; z-index:1 }
+  .brand { display:flex; gap:.4em; align-items:center; font-size:2.48em; font-weight:680; letter-spacing:-.05em; line-height:1.12 }
+  .brand svg { width:1.2em; height:1.2em; color:var(--teal) }
+  h1 { margin-top:.47em; font-size:4.58em; font-weight:700; line-height:1.015; letter-spacing:-.05em }
+  h1 strong { display:block; color:var(--teal); font-weight:inherit }
+  .desk { position:relative; width:48em; align-self:end; margin:0 0 1.6em 4.95em; grid-row:2; grid-column:1 }
+  .computer,.art { width:100%; height:auto; display:block; overflow:hidden }
+  .render-note {
+    position:absolute; top:8%; left:60.85%; width:21.85%; text-align:center;
+    color:var(--teal); pointer-events:none;
+  }
+  .render-note span { display:block; font-size:1.8em; font-weight:650; line-height:1.07; letter-spacing:-.032em }
+  .render-note svg { width:100%; margin-top:.23em }
+  .scene { position:relative; align-self:end; width:54.2em; margin:0 0 0 2.2em; grid-row:1/3; grid-column:2; aspect-ratio:1000/724 }
+  .controls { position:absolute; top:.8%; right:3.4%; opacity:0; transition:opacity .18s }
+  button { font:inherit; background:none; border:0; color:var(--muted); cursor:pointer; padding:.57em; border-radius:50%; touch-action:manipulation }
+  button svg { width:1.35em; height:1.35em }
+  button:focus-visible { outline:.15em solid var(--teal); outline-offset:.08em }
+  button:hover,button:focus-visible { background:#dde9e4; color:var(--teal) }
+  .scene:hover .controls,.controls:focus-within,.paused .controls { opacity:1 }
+  .play,.paused .pause { display:none }
+  .paused .play { display:block }
+  .flow {
+    display:grid; align-items:center; justify-items:center; list-style:none;
+    grid-template-columns:15fr 4fr 24fr 4fr 13fr 4fr 14fr 4fr 16fr;
+    padding:0 3.6em; margin:0; border-top:1.5px solid var(--rule);
+  }
+  .step { width:100%; min-width:0 }
+  .diagram { width:100%; height:10.3em; overflow:visible }
+  .arrow { width:3.05em; color:#598781 }
+  .arrow svg { width:100% }
+  /* Portrait and square displays stack the two animated views. */
+  @media (max-aspect-ratio:6/5) {
+    main { font-size:min(1vw,.92vh); font-size:min(1vw,.92dvh); height:min(100%,121em); grid-template-rows:minmax(0,1fr) 16.5em }
+    .hero { grid-template-columns:55em 45em; grid-template-rows:minmax(0,1fr) 61.6em; align-items:center }
+    .copy { padding:0 0 0 4.3em }
+    .brand { font-size:3.45em }
+    h1 { font-size:6.05em; margin-top:.63em }
+    .desk { grid-row:1; grid-column:2; width:40em; margin:0; align-self:center; justify-self:start }
+    .camera-view { overflow:hidden }
+    .render-note { left:-28%; top:24%; width:34% }
+    .render-note span { font-size:2.42em }
+    .render-note svg { transform:scaleX(-1) }
+    .computer { width:153% }
+    #cable { display:none }
+    .scene { width:85em; margin:0 auto; grid-column:1/3; grid-row:2 }
+    .controls { font-size:1.65em; top:.1% }
+    .flow { padding:0 2em }
+  }
+  @media (max-aspect-ratio:3/4) {
+    main { font-size:min(1vw,.56vh); font-size:min(1vw,.56dvh); height:min(100%,209em); grid-template-rows:minmax(0,1fr) 42em }
+    .hero { grid-template-columns:1fr; grid-template-rows:minmax(0,7fr) minmax(40em,10fr) 71em }
+    .copy { padding:2.4em 0 .4em; text-align:center }
+    .brand { justify-content:center; font-size:6.05em }
+    h1 { font-size:6.5em; margin-top:.5em }
+    h1 strong { display:inline }
+    .desk { width:58.5em; grid-column:1; grid-row:2; justify-self:center }
+    .render-note { left:94%; width:36%; top:18% }
+    .render-note span { font-size:3.22em }
+    .render-note svg { transform:none }
+    .scene { width:98em; grid-row:3; grid-column:1 }
+    .controls { font-size:2.65em }
+    .flow { grid-template-columns:repeat(20,1fr); grid-template-rows:18.5em 18.5em; align-content:center; padding:0 3em }
+    .diagram { height:16em }
+    .arrow { width:6em }
+    .camera { grid-column:3 / span 6 }
+    .camera + .arrow { grid-column:span 2 }
+    .tracking { grid-column:span 9 }
+    .tracking + .arrow { display:none }
+    .position { grid-column:1 / span 5 }
+    .position + .arrow, .engine + .arrow { grid-column:span 2 }
+    .engine { grid-column:span 5 }
+    .output { grid-column:span 6 }
+  }
+  @media (pointer:coarse) {
+    .controls { opacity:1 }
+    button { min-width:2.65em; display:grid; justify-items:center; padding:.32em .55em }
+  }
+  @media (prefers-reduced-motion:reduce) { .controls { transition:none } }
+</style>
+  <noscript><style>.controls { display:none }</style></noscript>
 </head>
 <body>
-  <main>
-    <p class="brand">
-      <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.6">
-        <path d="M4 43V22a18 18 0 0 1 36 0v21" />
-        <path d="M12 43V24a14 14 0 0 1 28 0v19" />
-        <path d="M20 43V26a10 10 0 0 1 20 0v17" />
-      </svg>
-      Awesome Portal
-    </p>
-    <section aria-labelledby="headline">
-      <h1 id="headline"><span>A screen that</span> <span>feels like a</span> <em>window.</em></h1>
-      <p class="summary">A webcam tracks your head so you can look around objects in 3D without a headset.</p>
-    </section>
-    <figure>
-      <img src="concept.webp" width="1402" height="1122" fetchpriority="high"
-        alt="Large-screen concept. A webcam follows a viewer looking through a wall display at a forest, mountains and a ringed planet.">
-      <svg class="tracking" viewBox="0 0 1402 1122" aria-hidden="true">
-        <path d="M820 131L1126 595" stroke="#fff8e9" stroke-width="3" stroke-dasharray="3 13"/>
-        <g stroke="#ffbb7e" stroke-width="3">
-          <circle cx="809" cy="115" r="15"/>
-          <circle cx="809" cy="115" r="5" fill="#ffbb7e" stroke="none"/>
-          <path d="M1140 469h-34q-13 0-13 13v34m221-47h34q13 0 13 13v34
-                   M1140 742h-34q-13 0-13-13v-34m221 47h34q13 0 13-13v-34"/>
-          <circle cx="1133" cy="606" r="10"/>
-          <circle cx="1133" cy="606" r="3" fill="#ffbb7e"/>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="copy">
+      <p class="brand">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.8" aria-hidden="true">
+          <path d="M5 44V22a18 18 0 1 1 36 0v22M13 44V24a14 14 0 1 1 28 0M21 44V26a10 10 0 1 1 20 0"/>
+        </svg>Awesome Portal
+      </p>
+      <h1 id="title">A window into <strong>another world</strong></h1>
+    </div>
+    <figure class="desk">
+      <div class="camera-view">
+        <svg class="computer" viewBox="0 0 800 332" role="img" aria-labelledby="macTitle macDesc">
+          <title id="macTitle">Spare MacBook processing the camera view</title>
+          <desc id="macDesc">The simulated camera view is mirrored. The viewer leans, rises and dips. Mint marks follow the eyes. Orange dots follow the shoulders, elbows, wrists and hips. The MacBook renders the scene from the viewer’s eye position and sends it to the connected display.</desc>
+          <defs>
+            <linearGradient id="case" x2="0" y2="1">
+              <stop stop-color="#c8d8d8"/><stop offset=".54" stop-color="#a3b8bc"/><stop offset="1" stop-color="#647e86"/>
+            </linearGradient>
+            <linearGradient id="cameraFeed" x2="0" y2="1">
+              <stop stop-color="#103744"/><stop offset="1" stop-color="#21535a"/>
+            </linearGradient>
+            <!-- The two views share a pose. The camera feed is mirrored. -->
+            <path id="hand" d="M-18 16 -20-11Q-35-24-41-41Q-44-50-37-50Q-32-50-24-37L-22-55-23-73Q-23-81-17-81Q-12-81-11-74L-8-52-7-85Q-7-93-1-93Q5-93 5-85L6-52 10-80Q11-87 17-86Q23-85 21-77L18-47 25-64Q28-71 33-69Q38-67 35-59L29-32Q27-17 18-9L17 16Z"/>
+            <g id="arms" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <g id="armL">
+                <g stroke="#cb4e2a" stroke-width="102"><path id="upperL" d="M338 672L255.2 837.4"/></g>
+                <use href="#upperL" stroke="#e86837" stroke-width="91" transform="translate(-5 -4)"/>
+                <g id="handL" transform="translate(243.9 997.8) rotate(-176) scale(-1 1)">
+                  <use href="#hand" fill="#dc8e60"/><path d="M-29-39Q-16-31-13-19" stroke="#bc6846" stroke-width="3"/>
+                </g>
+                <g stroke="#ae4228" stroke-width="78"><path id="foreL" d="M255.2 837.4L246.6 959.9"/></g>
+                <use href="#foreL" stroke="#f37740" stroke-width="70" transform="translate(-3 -3)"/>
+                <path id="cuffL" transform="translate(243.9 997.8) rotate(-176)" d="M-25 0H25" stroke="#b74228" stroke-width="19"/>
+              </g>
+              <g id="armR">
+                <g stroke="#cd562e" stroke-width="102"><path id="upperR" d="M662 672L744.8 837.4"/></g>
+                <use href="#upperR" stroke="#f67a41" stroke-width="91" transform="translate(5 -4)"/>
+                <g id="handR" transform="translate(756.1 997.8) rotate(176) scale(1 1)">
+                  <use href="#hand" fill="#eaa371"/><path d="M-29-39Q-16-31-13-19" stroke="#bd7149" stroke-width="3"/>
+                </g>
+                <g stroke="#cb4d27" stroke-width="78"><path id="foreR" d="M744.8 837.4L753.4 959.9"/></g>
+                <use href="#foreR" stroke="#ff9151" stroke-width="70" transform="translate(3 -3)"/>
+                <path id="cuffR" transform="translate(756.1 997.8) rotate(176)" d="M-25 0H25" stroke="#c3512b" stroke-width="19"/>
+              </g>
+            </g>
+            <clipPath id="cameraCrop"><rect x="58" y="19" width="406" height="258" rx="7"/></clipPath>
+            <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+              <path d="M0 42V0H42" fill="none" stroke="#8fc5c1" opacity=".41" stroke-width="1.5"/>
+            </pattern>
+          </defs>
+          <g id="cable" fill="none" stroke="#48656a" stroke-width="5" stroke-linecap="round">
+            <path d="M490 303H590Q628 303 628 262V213Q628 187 656 187H795"/>
+            <path d="M490 303h31" stroke="#18323d" stroke-width="10"/>
+            <path d="M522 303h12" stroke-width="6"/>
+          </g>
+          <ellipse cx="261" cy="316" rx="249" ry="10" fill="#1b4047" opacity=".09"/>
+          <rect x="43" y="4" width="436" height="302" rx="18" fill="#526e77"/>
+          <rect x="45" y="6" width="432" height="296" rx="16" fill="#122832"/>
+          <g clip-path="url(#cameraCrop)">
+            <rect x="58" y="19" width="406" height="258" fill="url(#cameraFeed)"/>
+            <rect x="58" y="19" width="406" height="258" fill="url(#grid)"/>
+            <g id="cameraPose" transform="translate(261 28) scale(.304) translate(-500 -280)">
+              <g id="portrait">
+                <path d="M322 963H678L710 1200H527L500 1100 473 1200H290Z" fill="#173a4b"/>
+                <path d="M305 1042 301 716Q303 651 354 631L443 593H557L646 631Q697 651 699 716L695 1042Z" fill="url(#coat)"/>
+                <path d="M324 1005 337 836 365 914 348 811 368 697 410 856 414 1005ZM661 756 669 988 617 1035Z" fill="#b3482e" opacity=".32"/>
+                <path d="M348 1006V941L407 870H593L652 941V1006Z" fill="#e06534"/>
+                <path d="M350 950 406 881H594L650 950M500 691V1007" fill="none" stroke="#af482c" stroke-width="6"/>
+                <path d="M305 1006H695V1045H305Z" fill="#cc552f"/>
+                <path d="M381 620Q369 564 443 562H557Q631 564 619 620L500 702Z" fill="#a0412a"/>
+                <path d="M455 550H545L551 605Q536 649 500 651Q464 649 449 605Z" fill="#d2885e"/>
+                <path d="M455 516H545L548 586Q500 625 452 577Z" fill="#ab593b"/>
+                <path d="M449 567Q349 560 372 627Q401 657 500 696L480 646Q441 618 401 597Q419 581 449 590ZM551 567Q651 560 628 627Q599 657 500 696L520 646Q559 618 599 597Q581 581 551 590Z" fill="#ff9d5a"/>
+                <path d="M454 665V757M546 665V757" stroke="#ffe1b0" stroke-width="7" stroke-linecap="round" fill="none"/>
+                <g id="frontHead" transform="translate(500 504) scale(1.29) translate(-261 -138)">
+                <path d="M202 141Q184 126 190 152T209 170M320 141Q338 126 332 152T313 170" fill="#d48356"/>
+                <path d="M199 115Q201 57 261 56T323 115L319 158C313 193 284 215 261 216S209 193 203 158Z" fill="#e8a676"/>
+                <path d="M206 158Q213 207 263 216C227 193 216 185 211 147ZM316 123L310 172L318 157Z" fill="#d0855b"/>
+                <path fill="url(#hair)" d="M201 144Q188 126 192 109Q177 86 201 75Q198 57 222 54Q235 33 258 43Q280 29 298 51Q321 46 325 71Q346 80 332 103Q338 127 321 148L316 140L310 104Q285 105 268 90Q238 113 210 103L207 137Z"/>
+                <path d="M194 100Q193 74 224 77Q202 83 194 100ZM218 65Q239 39 264 54Q235 50 218 65ZM269 58Q288 43 305 68Q286 53 269 58ZM292 76Q322 65 326 95Q312 74 292 76Z" fill="#385666"/>
+                <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M218 122Q230 115 246 121M276 121Q292 115 304 122" stroke="#382f30" stroke-width="5.5"/>
+                  <path d="M260 145 255 165 265 166" stroke="#aa623e" stroke-width="3"/>
+                  <path d="M244 181Q261 191 278 181" stroke="#783f35" stroke-width="3.8"/>
+                  <path d="M217 139Q232 124 248 139Q232 150 217 139ZM274 139Q290 124 305 139Q290 150 274 139Z" fill="#fff9e5"/>
+                  <g id="pupils" fill="#17303b">
+                    <circle cx="233" cy="138" r="6.8"/><circle cx="289" cy="138" r="6.8"/>
+                  </g>
+                </g>
+                <g stroke="#b6ffdf" stroke-linecap="round" stroke-width="3.5" fill="none">
+                  <path d="M208 140 232 138 261 163 290 138 314 140M233 138H289M261 163 240 183 261 205 282 183Z" opacity=".74" stroke-width="1.9"/>
+                  <g fill="#c1ffe8" stroke="none">
+                    <circle cx="208" cy="140" r="3.2"/><circle cx="314" cy="140" r="3.2"/>
+                    <circle cx="261" cy="163" r="3.2"/><circle cx="240" cy="183" r="3.2"/>
+                    <circle cx="282" cy="183" r="3.2"/><circle cx="261" cy="205" r="3.2"/>
+                  </g>
+                  <g id="eyeTargets">
+                    <circle cx="233" cy="138" r="12"/><circle cx="289" cy="138" r="12"/>
+                    <path d="M245 138H277"/>
+                  </g>
+                  <path d="M179 71V50H201M321 50H343V71M179 193V214H201M321 214H343V193" stroke-width="7" stroke="#84ffcf"/>
+                </g>
+                </g>
+              </g>
+              <use href="#arms"/>
+              <!-- Orange dots match the joints in the tracking diagram below. -->
+              <g id="cameraJoints" stroke-linecap="round" stroke-linejoin="round">
+                <g stroke="#22424b" stroke-width="14" opacity=".84"><path id="armLink" d="M243.9 997.8L255.2 837.4L338 672L662 672L744.8 837.4L756.1 997.8M338 672L392 960L608 960L662 672" fill="none"/></g>
+                <use href="#armLink" stroke="#fff4d4" stroke-width="6" fill="none" opacity="1"/>
+                <g id="armPoints" fill="#ffad62" stroke="#422c25" stroke-width="5">
+                  <circle r="15" cx="338.0" cy="672.0"/><circle r="15" cx="662.0" cy="672.0"/>
+                  <circle r="14" cx="255.2" cy="837.4"/><circle r="14" cx="744.8" cy="837.4"/>
+                  <circle r="14" cx="243.9" cy="997.8"/><circle r="14" cx="756.1" cy="997.8"/>
+                  <circle r="15" cx="392.0" cy="960.0"/><circle r="15" cx="608.0" cy="960.0"/>
+                </g>
+              </g>
+            </g>
+          </g>
+          <path d="M238 18H284Q284 25 279 25H243Q238 25 238 18Z" fill="#122832"/>
+          <circle cx="261" cy="15" r="3.3" fill="#34515d"/>
+          <path fill="url(#case)" d="M43 292H479L519 302Q518 317 488 317H34Q4 317 3 302Z"/>
+          <path d="M43 292H479L519 302H3Z" fill="#c8d5d7"/>
+          <path d="M212 302H310Q308 309 299 309H223Q214 309 212 302Z" fill="#768e97"/>
+        </svg>
+      </div>
+      <figcaption class="render-note">
+        <span>Real-time rendering</span>
+        <svg viewBox="0 0 140 66" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M71 5C71 32 51 47 6 47M20 33 6 47 20 61"/>
+        </svg>
+      </figcaption>
+    </figure>
+    <figure class="scene">
+      <svg class="art" viewBox="0 0 1000 724" role="img" aria-labelledby="sceneTitle sceneDesc">
+        <title id="sceneTitle">How a head-tracked display changes the view</title>
+        <desc id="sceneDesc">A viewer leans sideways, rises with a raised hand and bends their knees in front of a fixed screen. A dotted line connects the camera to the tracked head. The distant sun shifts farther than the nearby trees, revealing what was hidden. This is an illustration. It does not use your camera.</desc>
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#8ac9d0"/><stop offset=".51" stop-color="#ffebbf"/><stop offset=".78" stop-color="#ffbb78"/>
+          </linearGradient>
+          <linearGradient id="sea" x2="0" y2="1">
+            <stop stop-color="#a2dcce"/><stop offset=".36" stop-color="#68b9b5"/><stop offset="1" stop-color="#185b6d"/>
+          </linearGradient>
+          <linearGradient id="sunLight" x2="0" y2="1">
+            <stop stop-color="#fffbe0"/><stop offset="1" stop-color="#ffe47d"/>
+          </linearGradient>
+          <linearGradient id="coat" x2=".95" y2=".15">
+            <stop stop-color="#d6542c"/><stop offset=".6" stop-color="#f57640"/><stop offset="1" stop-color="#ff9055"/>
+          </linearGradient>
+          <linearGradient id="hair" x2=".3" y2="1">
+            <stop stop-color="#294355"/><stop offset="1" stop-color="#102430"/>
+          </linearGradient>
+          <linearGradient id="bezel" x2="0" y2="1">
+            <stop stop-color="#304750"/><stop offset=".26" stop-color="#1c3038"/><stop offset="1" stop-color="#10232c"/>
+          </linearGradient>
+          <clipPath id="glass"><rect x="48" y="85" width="904" height="508" rx="8"/></clipPath>
+          <path id="fir" d="M-1 0 -2-24 -25-18Q-16-26-13-34L-22-31Q-13-39-9-51L-17-47Q-9-56-8-64L-12-61Q-6-70-4-78L-8-76Q-3-84 0-100 3-87 8-78L5-79Q8-69 13-63L8-64Q10-56 18-48L10-50Q16-39 23-34L15-35Q20-26 26-22L19-22 22-18 2-24 2 0Z"/>
+          <g id="gull" fill="none" stroke="#244654" stroke-linecap="round" stroke-width="2.8">
+            <path d="M-13-4Q-4-5 0 2 4-5 13-4"/>
+          </g>
+        </defs>
+        <!-- Wall display and glass. -->
+        <rect x="32" y="69" width="936" height="540" rx="23" fill="url(#bezel)"/>
+        <rect x="46" y="83" width="908" height="512" rx="10" fill="#0d2026"/>
+        <g id="landscape" clip-path="url(#glass)">
+          <rect x="48" y="85" width="904" height="508" fill="url(#sky)"/>
+          <g data-depth="60">
+            <circle cx="350" cy="256" r="85" fill="#ffedb1" opacity=".38"/>
+            <circle cx="350" cy="256" r="65" fill="url(#sunLight)"/>
+            <path d="M-130 183h195q20-14 40-11 42-36 90-4 20 0 35 15h55l12 4H-130Zm570 38h51q15-12 39-8 33-30 71-10 18-4 33 10h47l15 8Zm270-70h75q31-20 62-12 42-39 91-8 24-3 43 12h95l27 8Z" fill="#fff6db" opacity=".84"/>
+            <path d="M102 201h91m276 35h79m322-69h175" fill="none" stroke="#fffbde" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+          </g>
+          <g data-depth="10">
+            <path fill="#9ebdb5" d="M-130 252 33 262 117 225 217 307 285 281 354 324 457 290 569 216 620 251 661 232 748 300 843 227 913 255 1000 193 1150 226V449H-130Z"/>
+            <path fill="#f8e8c8" d="m453 293 116-77 51 35 41-19 50 40-52-23-16 18-24-6-27 1-28-23-12 28-29-4-25 14Z"/>
+            <path fill="#76a6a2" d="M-130 280 51 216 111 253 242 299 310 329 365 345 464 327 560 270 640 310 698 298 756 322 845 277 934 312 1011 253 1150 224V448H-130Z"/>
+          </g>
+          <g data-depth="4.1">
+            <path fill="#4e898b" d="M-140 282 101 245 147 265 181 300 231 310 257 334 344 352 409 375 488 366 555 336 614 322 660 306 731 317 837 282 874 264 916 269 974 239 1130 235V438H-140Z"/>
+            <path fill="#326f76" d="M-105 268 72 301 195 345 302 370 345 400 400 413H-130ZM450 413 512 392 552 388 620 362 689 353 773 351 821 328 929 302 1109 260V430Z"/>
+            <use href="#gull" transform="translate(510 180) rotate(-14)"/>
+            <use href="#gull" transform="translate(550 166) scale(.78) rotate(12)"/>
+            <use href="#gull" transform="translate(562 194) scale(.55) rotate(-7)"/>
+          </g>
+          <g data-depth="3.8">
+            <rect x="-140" y="402" width="1300" height="360" fill="url(#sea)"/>
+            <path d="M-150 403H1120" stroke="#e5ecca" stroke-width="4"/>
+          </g>
+          <g id="glints" data-depth="24" fill="none" stroke="#fff6bf" stroke-linecap="round">
+            <path stroke-width="4" d="M293 411h116m-96 6h74m-106 8h53m11 0h68m-96 8h73m-84 8h56m12 0h42m-102 11h79m-55 11h56m-73 13h50"/>
+            <path opacity=".56" stroke-width="4" d="M303 492h57m-17 13h42m-67 12h37M417 415h54m-203 21h25"/>
+          </g>
+          <g data-depth="1.7" fill="none" stroke-linecap="round">
+            <path stroke="#d2ede0" stroke-width="3.5" opacity=".85" d="M59 424h152m284 8h95M22 465h86m40 19h82m56-32h21m249 38h132m135 23h126M736 471h60M183 536h78m21 11h27M837 532h111M105 450h53m410 72h84"/>
+            <path stroke="#328a91" stroke-width="4.5" opacity=".75" d="M45 472h55m99-20h77M83 500h132m276-43h79m-83 17h108m-85 35h148m76-16h83m-91 39h103M93 566h206m448-3h162"/>
+          </g>
+          <g data-depth="1.24" fill="#295966">
+            <path d="m-110 346 143 2 32 17 24-1 71 28 33 3 50 19 45 6 23 9h-420Z"/>
+            <g id="westForest"></g>
+          </g>
+          <!-- The lighthouse and the point beneath it share a depth plane. -->
+          <g data-depth=".82">
+            <path d="M512 446 563 430 588 408 612 402 639 378 675 374 690 364 725 366 767 362 788 368 830 364 871 345 971 336 1077 369V449H512Z" fill="#245866"/>
+            <path d="M512 446 558 428 608 408 636 379 672 373 662 391 632 400 618 428 591 433 583 446Z" fill="#497b7b"/>
+            <path d="M564 423 605 403 636 378 679 364 752 360 804 363 857 343 1020 313 985 362 898 370 828 388 773 380 708 373 659 386 621 406Z" fill="#618c63"/>
+            <path d="m606 405 31-27 42-14 75-4 42 3-44 5-65 2-32 8Z" fill="#b9bf73"/>
+            <g id="pointForest" fill="#174b50"></g>
+            <path d="M528 449h367m-322 7h59m110 0h85m-158 9h42" fill="none" stroke="#daeee0" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <g data-depth=".82">
+            <path d="M681 365 695 228H728L742 365Z" fill="#fff4cd"/>
+            <path d="M691 268H732L735 300H688ZM685 330H739L742 365H681Z" fill="#e56237"/>
+            <path d="m717 228 5 137h20l-14-137Z" fill="#264652" opacity=".19"/>
+            <path d="M701 365v-20a8 8 0 0 1 16 0v20Zm3-112v-10a4 4 0 0 1 8 0v10Zm1 67v-10a4 4 0 0 1 8 0v10Z" fill="#263f47"/>
+            <path d="M687 221h49l-7 11h-36Z" fill="#203d46"/>
+            <path d="M694 193h35v27h-35z" fill="#fff2aa" stroke="#243f49" stroke-width="5"/>
+            <path d="M711.5 166v14m-21 14h43m-28 0v24m13-24v24m-35 3h57m-56-13h55m-55 0v13m55-13v13" stroke="#203e46" fill="none" stroke-width="3.6" stroke-linecap="round"/>
+            <path d="M685 193 711.5 176 738 193Z" fill="#d84a2b"/>
+            <path d="M751 331h51v33h-51z" fill="#ffe5b9"/>
+            <path d="M744 333 766 310h25l19 23Z" fill="#c34e31"/>
+            <path d="M751 333 769 312 788 333v31h-37Z" fill="#fff5d8"/>
+            <path d="M762 343h12v21h-12zM793 344h6v8h-6z" fill="#2c4b4d"/>
+          </g>
+          <g data-depth=".49">
+            <path d="M776 604 787 564 824 522 867 508 911 467 970 449 1042 475V615Z" fill="#163f48"/>
+            <path d="m795 556 34-46 35-4 41-39 53-22 55-2-20 58-82 3-61 19Z" fill="#315b53"/>
+            <g id="eastForest" fill="#103f43"></g>
+          </g>
+          <g data-depth=".18">
+            <path d="M-42 603V486L83 465 148 489 206 502 238 526 279 531 335 603Z" fill="#245653"/>
+            <path d="m-51 618 1-117 72-11 52 22 114-1 30 29 62 24 45 52Z" fill="#112f38"/>
+          </g>
+          <g data-depth=".065" fill="#123c42">
+            <use href="#fir" transform="translate(96 552) scale(3.3 3.92)"/>
+            <use href="#fir" transform="translate(207 552) scale(3.20 4.35)"/>
+            <use href="#fir" transform="translate(260 601) scale(1.95 2.28)"/>
+            <use href="#fir" transform="translate(24 562) scale(3.93 5.68)"/>
+            <use href="#fir" transform="translate(954 596) scale(-3.5 4.1)"/>
+            <use href="#fir" transform="translate(892 612) scale(-2.1 2.53)"/>
+            <path d="M-5 621V520L42 499 92 527 137 533 159 548 235 547 284 578 300 570 354 621ZM772 619 818 564 853 552 947 496 1016 474V620Z" fill="#0c2d36"/>
+          </g>
+          <g id="reveal" fill="#0e2933">
+            <path id="leftJamb" opacity=".42"/>
+            <path id="rightJamb" opacity=".42"/>
+            <path id="soffit" opacity=".19"/>
+            <path id="sill" fill="#f9efdc" opacity=".14"/>
+          </g>
+        </g>
+        <!-- The camera stays fixed above the display. -->
+        <path d="M470 57h60v17h-60z" fill="#102a31"/>
+        <rect x="440" y="18" width="120" height="52" rx="23" fill="#203944"/>
+        <rect x="445" y="22" width="110" height="44" rx="21" fill="#10252e"/>
+        <circle cx="500" cy="44" r="17.5" fill="#436675"/>
+        <circle cx="500" cy="44" r="12" fill="#081a23"/>
+        <circle cx="500" cy="44" r="7" fill="#427985"/>
+        <circle cx="496" cy="41" r="3.4" fill="#bbf7e6"/>
+        <circle cx="536" cy="44" r="3.6" fill="#79f6ba"/>
+        <g id="ray" stroke-linecap="round" fill="none">
+          <path id="beam" d="M500 61 500 504" stroke="#103b47" stroke-width="6.5" stroke-dasharray="7 15"/>
+        </g>
+        <use href="#arms"/>
+        <g id="viewer">
+          <!-- The viewer shifts their weight and bends at the knees. -->
+          <path fill="url(#coat)" d="M250 858C267 774 269 700 295 665Q307 648 349 631L436 591H564L651 631Q693 648 705 665C731 700 733 774 750 858Z"/>
+          <path fill="#ff9e60" d="m319 649 66-32 68-28 112 2 98 45q39 14 48 42-26-26-81-32l-93-30-113 1Z"/>
+          <path fill="#b74328" opacity=".52" d="M278 715Q290 668 320 647C303 671 312 698 341 721L315 704L340 750L279 767ZM696 654Q714 686 668 766L696 729L718 785V693Z"/>
+          <path fill="#be4b2d" d="M355 624Q343 596 395 587L436 576H564L605 587Q657 596 645 624C643 678 535 715 499 715S353 678 355 624Z"/>
+          <path fill="#822c25" d="M384 610C396 573 444 571 500 571S604 573 616 610L501 677Z"/>
+          <path fill="#c1754f" d="M448 531H552L557 605Q538 631 500 634T443 605Z"/>
+          <path fill="#934e3b" d="M448 531H552L554 572Q529 600 500 604T445 584Z"/>
+          <g id="head">
+            <path fill="#c97a50" d="M426 494Q406 475 412 504T434 527L443 501ZM574 494Q594 475 588 504T566 527L557 501Z"/>
+            <path fill="#e29a6a" d="M427 467C429 401 572 401 573 467L570 515Q566 565 514 579H486Q434 565 430 515Z"/>
+            <path fill="url(#hair)" d="M423 494Q412 478 419 455Q405 437 430 419Q425 408 457 397Q467 381 494 386Q517 371 540 395Q566 391 573 416Q597 425 584 453Q594 474 576 494L569 515L565 506Q561 539 546 549L547 539Q539 566 520 563L524 558Q499 569 483 560L489 567Q465 564 458 545L456 552Q440 538 436 509L431 518Z"/>
+            <g fill="#496775" opacity=".51">
+              <path d="M423 447Q435 417 473 423Q445 425 423 447ZM455 409Q478 383 507 402Q485 397 455 409ZM510 396Q547 390 554 417Q542 405 510 396ZM542 425Q573 420 576 452Q565 433 542 425Z"/>
+              <path d="M439 467Q453 440 484 443Q456 450 439 467ZM521 472Q540 468 553 447Q549 469 521 472Z"/>
+            </g>
+          </g>
+          <!-- The hood rolls over the shoulders and rests against the neck. -->
+          <path fill="#f87b41" d="M355 606Q377 580 444 581L443 599Q450 611 500 617Q550 611 557 599L556 581Q623 580 645 606C655 631 624 655 596 669Q509 719 469 695C399 669 341 641 355 606Z"/>
+          <path fill="#ff9951" d="M354 611Q361 579 443 578L444 589Q399 587 379 607Q429 592 487 615Q413 606 375 625Z"/>
+          <path fill="#ffb36f" d="M558 578Q636 580 646 608Q640 631 609 640Q620 631 622 617Q589 599 523 616Q547 590 616 601Q596 590 557 588Z"/>
+          <path fill="#ce502e" d="M372 630Q408 655 498 657Q435 664 401 655ZM452 679Q514 695 617 648Q560 697 493 692Z"/>
+          <path fill="none" stroke="#df5c31" stroke-width="3.2" d="M396 627Q479 619 500 637Q526 619 605 622M503 699V756"/>
+        </g>
+        <g id="lock" transform="translate(500 504)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path id="corners" d="M-101-80V-105H-76M76-105H101V-80M101 51V76H76M-76 76H-101V51"/>
+          <use href="#corners" stroke="#052e38" stroke-opacity=".6" stroke-width="10"/>
+          <use href="#corners" stroke="#9bffe0" stroke-width="6.5"/>
+          <circle r="14" stroke="#98ffdb" stroke-width="3.8"/>
+          <circle r="5" fill="#aeffe1"/>
         </g>
       </svg>
+      <div class="controls">
+        <button type="button" id="motion" title="Pause animation (Space)" aria-label="Pause animation" aria-keyshortcuts="Space">
+          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="5" y="3" width="5" height="18" rx="1"/><rect x="14" y="3" width="5" height="18" rx="1"/></svg>
+          <svg class="play" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 3V21L21 12Z"/></svg>
+        </button>
+      </div>
     </figure>
-    <p class="status">Now testing depth on a MacBook</p>
-  </main>
-  <script>
-    // The slide also works without JavaScript or a fullscreen-capable browser.
-    function toggleFullscreen() {
-      if (!document.fullscreenEnabled) return;
-      const action = document.fullscreenElement
-        ? document.exitFullscreen()
-        : document.documentElement.requestFullscreen();
-      action.catch(() => {}); // A locked-down presentation display may deny the request.
+  </section>
+  <ol class="flow" role="list" aria-label="From camera to screen">
+    <li class="step camera">
+      <svg class="diagram" viewBox="0 0 220 144" role="img" aria-label="Camera. 1080p best, but 720p OK too.">
+        <defs>
+          <linearGradient id="barrel" x2=".3" y2="1">
+            <stop stop-color="#527781"/><stop offset=".41" stop-color="#1a414b"/><stop offset="1" stop-color="#0d2631"/>
+          </linearGradient>
+          <radialGradient id="lens" cx=".37" cy=".28" r=".82">
+            <stop stop-color="#83cee2"/><stop offset=".24" stop-color="#328fa7"/><stop offset=".55" stop-color="#214e69"/><stop offset="1" stop-color="#0a1e2c"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="110" cy="129" rx="73" ry="6" fill="#d9e2dc"/>
+        <path d="M80 79H140L152 121H68Z" fill="#162d35"/>
+        <path d="M79 91H141L146 108H74Z" fill="#405963"/>
+        <rect x="48" y="115" width="124" height="13" rx="6" fill="#15303b"/>
+        <rect x="48" y="115" width="124" height="5" rx="2.5" fill="#56727b"/>
+        <rect x="18" y="18" width="184" height="83" rx="36" fill="url(#barrel)"/>
+        <rect x="23" y="24" width="174" height="71" rx="30" fill="#112c35"/>
+        <g fill="#446571">
+          <circle cx="39" cy="56" r="2"/><circle cx="47" cy="56" r="2"/><circle cx="55" cy="56" r="2"/>
+          <circle cx="39" cy="64" r="2"/><circle cx="47" cy="64" r="2"/><circle cx="55" cy="64" r="2"/>
+        </g>
+        <circle cx="110" cy="60" r="41" fill="#0c222b" stroke="#597782" stroke-width="3"/>
+        <circle cx="110" cy="60" r="31" fill="url(#lens)" stroke="#244b59" stroke-width="3"/>
+        <circle cx="110" cy="60" r="16" fill="#0a202d"/>
+        <circle cx="101" cy="49" r="6.6" fill="#ddfffb"/>
+        <circle cx="122" cy="73" r="3.5" fill="#58c3c0"/>
+        <circle cx="171" cy="60" r="8.5" fill="#205b53"/><circle cx="171" cy="60" r="4.5" fill="#98ffd5"/>
+      </svg>
+    </li>
+    <li class="arrow" aria-hidden="true"><svg viewBox="0 0 64 32" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 16H60M47 3 60 16 47 29"/></svg></li>
+    <li class="step tracking">
+      <svg class="diagram" viewBox="0 0 346 144" role="img" aria-label="Head and body tracking with MediaPipe Face Landmarker and MediaPipe Pose Landmarker.">
+        <g transform="translate(-23 0)">
+          <g id="mesh" stroke-linecap="round" stroke-linejoin="round">
+            <path fill="none" stroke="#0c776d" stroke-width="4.6" d="M45 29V8H66M154 8H175V29M45 111V132H66M154 132H175V111"/>
+            <path d="M110 12 140 20 154 39 155 69 148 96 130 117 110 128 90 117 72 96 65 69 66 39 80 20Z" fill="#cce8df" stroke="#19525a" stroke-width="2.6"/>
+            <path d="M110 12 140 20 128 40 110 45 92 40 80 20ZM65 69 89 80 110 74 131 80 155 69 148 96 125 99 110 113 95 99 72 96Z" fill="#9acfc7"/>
+            <path d="M110 12V45L80 20 92 40 66 39 88 60 65 69 89 80 72 96 95 99 90 117 110 113 130 117 125 99 148 96 131 80 155 69 132 60 154 39 128 40 140 20 110 45ZM66 39 77 50 92 40 110 45 128 40 143 50 154 39M88 60 92 40M132 60 128 40M88 60 110 45 132 60ZM88 60 89 80 103 82 110 45 117 82 131 80 132 60 117 82 110 88 103 82ZM89 80 95 99 110 88 125 99 131 80M95 99 110 103 125 99M95 99 110 113 125 99M110 113V128" fill="none" stroke="#468c8a" stroke-width="1.6"/>
+            <path d="M75 60Q88 48 101 60Q88 70 75 60ZM119 60Q132 48 145 60Q132 70 119 60Z" fill="#fff8e3" stroke="#183e46" stroke-width="2.7"/>
+            <path d="M95 99Q110 105 125 99" fill="none" stroke="#154852" stroke-width="2.4"/>
+            <g fill="#11484d">
+              <circle cx="65" cy="69" r="3"/><circle cx="155" cy="69" r="3"/>
+              <circle cx="92" cy="40" r="3"/><circle cx="128" cy="40" r="3"/>
+              <circle cx="110" cy="45" r="3"/><circle cx="110" cy="88" r="3.5"/>
+              <circle cx="95" cy="99" r="3"/><circle cx="125" cy="99" r="3"/>
+              <circle cx="110" cy="128" r="3"/><circle cx="72" cy="96" r="3"/><circle cx="148" cy="96" r="3"/>
+            </g>
+            <g stroke="#9b3c1d" stroke-width="2" fill="#ff864c">
+              <circle cx="88" cy="60" r="5.2"/><circle cx="132" cy="60" r="5.2"/>
+            </g>
+          </g>
+        </g>
+        <path d="M175 72h24m-12-12v24" stroke="#598781" stroke-width="4.5" stroke-linecap="round"/>
+        <g transform="translate(160 0)">
+          <ellipse cx="110" cy="136" rx="54" ry="4.5" fill="#d9e4e0"/>
+          <g id="bodyRig" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path id="legShape" d="M95 76.9L78.9 104.8L85.3 134M125 76.9L141.1 104.8L134.7 134" stroke="#a5c9c5" stroke-width="12"/>
+            <path id="armShape" d="M74.4 80.7L76 64.4L87.5 47.5L132.5 47.5L144 64.4L145.6 80.7" stroke="#acd4ce" stroke-width="11"/>
+            <path id="torsoShape" d="M87.5 47.5L132.5 47.5L125 76.9L95 76.9Z" stroke="#aad5cc" stroke-width="10" fill="#c0e2d8"/>
+            <path id="bones" stroke="#144952" stroke-width="3.4" d="M110 30.4L110 47.5M74.4 80.7L76 64.4L87.5 47.5L132.5 47.5L144 64.4L145.6 80.7M87.5 47.5L95 76.9L125 76.9L132.5 47.5M95 76.9L78.9 104.8L85.3 134M125 76.9L141.1 104.8L134.7 134"/>
+            <circle id="poseHead" cx="110" cy="30.4" r="10.25" fill="#d8efe6" stroke="#174d55" stroke-width="3.6"/>
+            <g id="joints" fill="#ff9559" stroke="#843e23" stroke-width="1.8">
+              <circle id="shoulderL" cx="87.5" cy="47.5" r="5.1"/><circle id="shoulderR" cx="132.5" cy="47.5" r="5.1"/>
+              <circle id="elbowL" cx="76" cy="64.4" r="4.8"/><circle id="elbowR" cx="144" cy="64.4" r="4.8"/>
+              <circle id="wristL" cx="74.4" cy="80.7" r="4.8"/><circle id="wristR" cx="145.6" cy="80.7" r="4.8"/>
+              <circle id="hipL" cx="95" cy="76.9" r="5"/><circle id="hipR" cx="125" cy="76.9" r="5"/>
+              <circle id="kneeL" cx="78.9" cy="104.8" r="4.8"/><circle id="kneeR" cx="141.1" cy="104.8" r="4.8"/>
+              <circle id="ankleL" cx="85.3" cy="134" r="4.5"/><circle id="ankleR" cx="134.7" cy="134" r="4.5"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </li>
+    <li class="arrow" aria-hidden="true"><svg viewBox="0 0 64 32" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 16H60M47 3 60 16 47 29"/></svg></li>
+    <li class="step position">
+      <svg class="diagram" viewBox="22 0 176 144" role="img" aria-label="The viewer’s eye position in three dimensions.">
+        <path d="M42 100 105 73 175 100 110 131Z" fill="#d0e8de"/>
+        <g fill="none" stroke="#7da9a4" stroke-width="1.5">
+          <path d="M58 93 126 123M74 86 142 116M90 79 159 108M58 107 123 80M76 115 140 87M93 123 158 93"/>
+          <path d="M42 100 110 131 175 100V46L105 19 42 46Z" stroke-dasharray="4 5"/>
+        </g>
+        <g fill="none" stroke="#18545a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M105 73V13M98 22 105 13 112 22M105 73 186 105 174 109M186 105 180 93M105 73 32 105 39 93M32 105 44 109"/>
+        </g>
+        <path id="axes" d="M105 40 110 66V105M74 87 110 105 140 87" stroke="#007a70" stroke-width="2.8" stroke-dasharray="5 4" fill="none"/>
+        <ellipse id="floorDot" cx="110" cy="105" rx="9" ry="4" fill="#168577"/>
+        <g id="coord" transform="translate(110 66)">
+          <circle r="16" fill="#ff9f60" opacity=".25"/>
+          <circle r="10" fill="#e96831" stroke="#893f22" stroke-width="2"/>
+          <circle cx="-3" cy="-3.5" r="3.5" fill="#ffe8b4"/>
+        </g>
+      </svg>
+    </li>
+    <li class="arrow" aria-hidden="true"><svg viewBox="0 0 64 32" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 16H60M47 3 60 16 47 29"/></svg></li>
+    <li class="step engine">
+      <svg class="diagram" viewBox="10 0 200 144" role="img" aria-label="The Three.js 3D engine updates the perspective of the room.">
+        <clipPath id="roomClip"><rect x="19" y="11" width="182" height="118" rx="7"/></clipPath>
+        <g clip-path="url(#roomClip)">
+          <rect x="19" y="11" width="182" height="118" fill="#d6ece7"/>
+          <path id="sideA" d="M19 11L63 40V100L19 129Z" fill="#8fc5bc"/>
+          <path id="sideB" d="M201 11L157 40V100L201 129Z" fill="#73ada9"/>
+          <path id="floor" d="M19 129L63 100H157L201 129Z" fill="#aed6cb"/>
+          <path id="ceiling" d="M19 11L63 40H157L201 11Z" fill="#c4e1da"/>
+          <path id="wire" d="M19 11 63 40H157L201 11M19 129 63 100H157L201 129M63 40V100M157 40V100" stroke="#487e7e" stroke-width="1.6" fill="none"/>
+          <g stroke-linejoin="round" stroke-width="1.6" id="cubes">
+            <g stroke="#155663"><path fill="#7fc9c4"/><path fill="#227876" d="M85 42 95 47V60L85 57Z"/><path fill="#3a9e9b" d="M68 41 85 42V57L68 59Z"/></g>
+            <g stroke="#164a5c"><path fill="#86c5d4"/><path fill="#18546b" d="M130 82 139 78V102L130 98Z"/><path fill="#347d92" d="M139 78 158 80V101L139 102Z"/></g>
+            <g stroke="#8e4b2e"><path fill="#ffe2a8"/><path fill="#cb7a46" d="M122 44 132 38V57L122 60Z"/><path fill="#ffbc6d" d="M132 38 152 40V60L132 57Z"/></g>
+            <g stroke="#953c22"><path fill="#ffb16f"/><path fill="#c54c2f" d="M84 79 96 76V98L84 105Z"/><path fill="#f47843" d="M56 81 84 79V105L56 107Z"/></g>
+          </g>
+        </g>
+        <rect x="19" y="11" width="182" height="118" rx="7" stroke="#163f49" stroke-width="4" fill="none"/>
+      </svg>
+    </li>
+    <li class="arrow" aria-hidden="true"><svg viewBox="0 0 64 32" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 16H60M47 3 60 16 47 29"/></svg></li>
+    <li class="step output">
+      <svg class="diagram" viewBox="0 0 252 144" role="img" aria-label="A spare MacBook uses WebGL to render the view for the large screen.">
+        <ellipse cx="126" cy="136" rx="110" ry="5.5" fill="#d9e4e0"/>
+        <rect x="20" y="3.5" width="212" height="125" rx="10" fill="#57727b"/>
+        <rect x="21.5" y="5" width="209" height="123" rx="8.5" fill="#122832"/>
+        <!-- The laptop and the large screen share the exact same projected scene. -->
+        <use href="#landscape" transform="translate(126 65.5) scale(.214) translate(-500 -339)"/>
+        <path d="M114 10h24v2q0 3-3 3h-18q-3 0-3-3Z" fill="#122832"/>
+        <circle cx="126" cy="11" r="1.65" fill="#48656b"/>
+        <path d="M20 125H232L250 130Q249 137 238 137H14Q3 137 2 130Z" fill="url(#case)"/>
+        <path d="M2 130H250Q249 137 238 137H14Q3 137 2 130Z" fill="#3c606c" opacity=".34"/>
+        <path d="M102 130H150Q149 133 145 133H107Q103 133 102 130Z" fill="#5e7e88"/>
+      </svg>
+    </li>
+  </ol>
+</main>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const viewer = byId('viewer'), head = byId('head'), lock = byId('lock');
+  const beam = byId('beam');
+  const layers = Array.from(document.querySelectorAll('[data-depth]'),
+    node => ({node, depth:Number(node.dataset.depth)}));
+  const radians = Math.PI / 180;
+  const transform = (el, value) => el.setAttribute('transform',value);
+
+  // Stagger trees along the three headlands, once. Positions stay fixed in the scene.
+  function forest(id, start, end, step, baseline, size) {
+    const g = byId(id);
+    for (let x = start, i = 1; x < end; x += step, ++i) {
+      const tree = document.createElementNS('http://www.w3.org/2000/svg','use');
+      const h = size * (.4 + .42 * Math.pow(Math.sin(i * 4.2),2) + .22 * Math.cos(i * .73));
+      tree.setAttribute('href','#fir');
+      transform(tree, 'translate(' + x + ' ' + baseline(x) + ') scale(' + h*.0085 + ' ' + h*.01 + ')');
+      g.appendChild(tree);
     }
-    document.addEventListener("keydown", event => {
-      if (event.key.toLowerCase() === "f" && !event.repeat &&
-          !event.metaKey && !event.altKey && !event.ctrlKey) toggleFullscreen();
+  }
+  forest('westForest',-45,240,10,x => 367 + Math.max(0,x-40)*.275,65);
+  forest('pointForest',814,1050,10,x => 375-(x-814)*.26,118);
+  forest('eastForest',852,1040,14,x => 535-(x-852)*.47,206);
+
+  function polygon(node, corners) {
+    node.setAttribute('d','M' + corners.map(p => p.join(' ')).join('L') + 'Z');
+  }
+  const portrait = byId('portrait'), frontHead = byId('frontHead'), mesh = byId('mesh');
+  const eyes = byId('pupils'), targets = byId('eyeTargets');
+  const coord = byId('coord'), axes = byId('axes'), floorDot = byId('floorDot');
+
+  // The viewer, camera and tracking diagrams share one set of world coordinates.
+  // Positive y goes down. Each leg has two fixed lengths and a planted ankle.
+  function leg(sign, hip) {
+    const ankle = [500 + sign*178, 1520];
+    const vx = ankle[0]-hip[0], vy = ankle[1]-hip[1], length = Math.hypot(vx,vy);
+    const thigh = 342, shin = 336;
+    const along = (length*length + thigh*thigh - shin*shin)/(2*length);
+    // Knees move forward out of the image plane, and slightly out to either side.
+    const outward = sign * .43 * Math.sqrt(Math.max(0,thigh*thigh-along*along));
+    const knee = [hip[0]+(vx*along+vy*outward)/length, hip[1]+(vy*along-vx*outward)/length];
+    return {hip,knee,ankle};
+  }
+  function arm(sign, shoulder, lean, lift, reach) {
+    const raise = sign > 0 ? reach : 0;
+    const upper = (24 + 36*raise - 8*sign*lean - 8*lift) * radians;
+    const fore = (12 + 155*raise - 9*sign*lean) * radians;
+    const elbow = [shoulder[0]+sign*185*Math.sin(upper), shoulder[1]+185*Math.cos(upper)];
+    // The forearm swings forward toward the screen as the hand lifts.
+    const wrist = [elbow[0]+sign*164*.33*Math.sin(fore), elbow[1]+164*Math.cos(fore)];
+    return {shoulder,elbow,wrist};
+  }
+  function pose(lean,lift) {
+    const hip = 64*lean, offsetY = -23 - 71*lift;
+    const tilt = 11.5*lean, neck = -8*lean, a = tilt*radians, b = (tilt+neck)*radians;
+    const root = [500+hip,960+offsetY], sin = Math.sin(a), cos = Math.cos(a);
+    const eye = [root[0]+372*sin+84*Math.sin(b),root[1]-372*cos-84*Math.cos(b)];
+    const reach = Math.max(0,Math.min(1,(lift-.12)/.88));
+    function side(sign) {
+      const shoulder = [root[0]+sign*162*cos+288*sin,root[1]+sign*162*sin-288*cos];
+      const pelvicJoint = [root[0]+sign*108,root[1]];
+      return {...arm(sign,shoulder,lean,lift,reach*reach*(3-2*reach)),...leg(sign,pelvicJoint)};
+    }
+    return {eye,tilt,neck,left:side(-1),right:side(1),
+      bodyTransform:'translate(' + hip + ' ' + offsetY + ') rotate(' + tilt + ' 500 960)',
+      neckTransform:'rotate(' + neck + ' 500 588)'};
+  }
+
+  const moveTo = (node,[x,y]) => { node.setAttribute('cx',x); node.setAttribute('cy',y); };
+  function stroke(points) { return 'M' + points.map(p=>p.join(' ')).join('L'); }
+  const armNodes = ['L','R'].map(side=>['upper','fore','hand','cuff'].map(part=>byId(part+side)));
+  function sleeve({shoulder,elbow,wrist},index) {
+    const [upper,fore,hand,cuff] = armNodes[index];
+    const dx = wrist[0]-elbow[0], dy = wrist[1]-elbow[1], d = Math.hypot(dx,dy);
+    const ux = dx/d, uy = dy/d;
+    const end = [wrist[0]-ux*38,wrist[1]-uy*38];
+    upper.setAttribute('d',stroke([shoulder,elbow]));
+    fore.setAttribute('d',stroke([elbow,end]));
+    const angle = Math.atan2(ux,-uy) / radians;
+    transform(hand,'translate('+wrist.join(' ')+') rotate('+angle+') scale('+(index ? 1 : -1)+' 1)');
+    transform(cuff,'translate('+wrist.join(' ')+') rotate('+angle+')');
+  }
+
+  const poseDots = Array.from(byId('joints').children), captureDots = Array.from(byId('armPoints').children);
+  const poseHead = byId('poseHead'), bones = byId('bones'), upperBody = byId('torsoShape');
+  const legs = byId('legShape'), arms = byId('armShape'), cameraArmLine = byId('armLink');
+  function bodyPreview({left,right,eye}) {
+    // Same order as the illustrated joints, beginning with the upper body.
+    const points = ['shoulder','elbow','wrist','hip','knee','ankle'].flatMap(joint=>[left[joint],right[joint]]);
+    captureDots.forEach((node,i)=>moveTo(node,points[i]));
+    const armLine = p=>stroke([p[4],p[2],p[0],p[1],p[3],p[5]]);
+    cameraArmLine.setAttribute('d',armLine(points)+stroke([points[0],points[6],points[7],points[1]]));
+    const map = ([x,y])=>[110 + .139*(x-500),134 + .102*(y-1520)];
+    const p = points.map(map), skull = map(eye);
+    const shoulders = [(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2];
+    const shirt = [p[0],p[1],p[7],p[6]];
+    const lower = stroke([p[6],p[8],p[10]])+stroke([p[7],p[9],p[11]]);
+    polygon(upperBody,shirt);
+    legs.setAttribute('d',lower);
+    arms.setAttribute('d',armLine(p));
+    bones.setAttribute('d',stroke([skull,shoulders])+armLine(p)+stroke([p[0],p[6],p[7],p[1]])+lower);
+    moveTo(poseHead,skull);
+    poseDots.forEach((node,i)=>moveTo(node,p[i]));
+  }
+
+  function track(body,dx,dy) {
+    const {eye,bodyTransform,neckTransform,tilt,neck,left,right} = body;
+    transform(viewer,bodyTransform);
+    transform(head,neckTransform);
+    transform(portrait,bodyTransform);
+    transform(frontHead,neckTransform+' translate(500 504) scale(1.29) translate(-261 -138)');
+    transform(lock,'translate('+eye.join(' ')+') rotate('+(tilt+neck)+')');
+    beam.setAttribute('d','M500 61L'+eye.join(' '));
+    const gaze = 'translate('+(-dx/70)+' '+(-dy/50)+')';
+    transform(eyes,gaze);
+    transform(targets,gaze);
+    transform(mesh,'translate('+(110+dx*.145)+' '+(70+dy*.157)+') rotate('+(tilt+neck)+') scale(.86) translate(-110 -70)');
+    sleeve(left,0);
+    sleeve(right,1);
+    bodyPreview(body);
+  }
+
+  // Isometric plot of the eye sample and its projections onto the three axes.
+  function plotEye(dx,dy,z) {
+    const u = .5 + dx/374, v = .5 + (z-1)*2;
+    const height = 34 - dy*.265;
+    const x = 105 + 70*u - 63*v, y = 73 + 27*u + 27*v;
+    transform(coord,'translate(' + x + ' ' + (y-height) + ')');
+    transform(floorDot,'translate(' + (x-110) + ' ' + (y-105) + ')');
+    const pts = [[105-63*v,73+27*v],[x,y],[105+70*u,73+27*u]];
+    axes.setAttribute('d','M105 ' + (73-height) + 'L' + x + ' ' + (y-height) + 'V' + y +
+      'M' + pts.map(p=>p.join(' ')).join('L'));
+  }
+
+  // A second off-axis projection shows the four-cube test room inside the setup diagram.
+  const room = ['sideA','sideB','ceiling','floor','wire'].map(byId);
+  const opening = [[19,11],[201,11],[201,129],[19,129]];
+  const cubes = [[-48,-29,61,31,.29],[48,22,51,32,-.34],[39,-29,34,28,-.46],[-38,23,9,34,.32]]
+    .map(([cx,cy,depth,size,yaw],i)=>({cx,cy,depth,size,sin:Math.sin(yaw),cos:Math.cos(yaw),faces:byId('cubes').children[i].children}));
+  function renderRoom(dx,dy,z) {
+    const ex = dx * .202, ey = dy * .202, distance = 122*z;
+    function at(x,y,depth) {
+      const scale = distance / (distance + depth);
+      return [110 + ex + (x-ex)*scale,70 + ey + (y-ey)*scale];
+    }
+    function plane(depth) {
+      return opening.map(([x,y])=>at(x-110,y-70,depth));
+    }
+    const back = plane(120);
+    [[0,3],[1,2],[0,1],[3,2]].forEach(([i,j],index)=>{
+      polygon(room[index],[opening[i],back[i],back[j],opening[j]]);
     });
-    document.addEventListener("dblclick", toggleFullscreen);
-  </script>
+    let path = '';
+    function line(a,b) { path += 'M' + a.join(' ') + 'L' + b.join(' '); }
+    function ring(corners) { path += 'M' + corners.map(p=>p.join(' ')).join('L') + 'Z'; }
+    ring(back);
+    for (const d of [24,55]) ring(plane(d));
+    for (const [x,y] of opening) line([x,y],at(x-110,y-70,120));
+    for (const x of [-45,0,45]) {
+      line(at(x,59,0),at(x,59,120));
+      line(at(x,-59,0),at(x,-59,120));
+    }
+    for (const x of [-91,91]) for (const y of [-20,20]) line(at(x,y,0),at(x,y,120));
+    room[4].setAttribute('d',path);
+    for (const {cx,cy,depth,size,sin,cos,faces} of cubes) {
+      const h = size/2, mid = depth+h;
+      // Rotate the cube in world space, then project only the visible faces.
+      const corner = (i,j,k) => at(cx+h*(i*cos+k*sin), cy+h*j, mid+h*(k*cos-i*sin));
+      const localX = (ex-cx)*cos + (distance+mid)*sin;
+      const i = Math.sign(localX), j = Math.sign(ey-cy);
+      if (Math.abs(ey-cy)>h) polygon(faces[0],[corner(-1,j,-1),corner(1,j,-1),corner(1,j,1),corner(-1,j,1)]);
+      else faces[0].removeAttribute('d');
+      if (Math.abs(localX)>h) polygon(faces[1],[corner(i,1,-1),corner(i,-1,-1),corner(i,-1,1),corner(i,1,1)]);
+      else faces[1].removeAttribute('d');
+      polygon(faces[2],[corner(-1,-1,-1),corner(1,-1,-1),corner(1,1,-1),corner(-1,1,-1)]);
+    }
+  }
+
+  const jambs = ['leftJamb','rightJamb','soffit','sill'].map(byId);
+  const glints = byId('glints');
+  const front = [[48,85],[952,85],[952,593],[48,593]];
+  function draw(lean,lift) {
+    const body = pose(lean,lift);
+    const dx = body.eye[0]-500, dy = body.eye[1]-481;
+    const z = 1 - .018*lean*lean - .012*Math.max(0,-lift);
+    track(body,dx,dy);
+    plotEye(dx,dy,z);
+    renderRoom(dx,dy,z);
+
+    // Off-axis projection. The scene is authored at the resting eye position.
+    function project(depth) {
+      const q = z / (z + depth), scale = q * (1 + depth);
+      return [scale, 500 * (1-scale) + (1-q)*dx, 339 * (1-scale) + (1-q)*dy];
+    }
+    const [lakeScale,,lakeY] = project(3.8);
+    for (const {node,depth} of layers) {
+      const [s, tx, layerY] = project(depth);
+      const ty = node === glints ? lakeY + (lakeScale-s)*402 : layerY;
+      transform(node,'matrix(' + s + ' 0 0 ' + s + ' ' + tx + ' ' + ty + ')');
+    }
+    // Project the back edge of the opening onto the display. The front stays fixed.
+    const r = z / (z + .041);
+    const back = front.map(([u,v]) =>
+      [500 + dx*(1-r) + (u-500)*r, 339 + dy*(1-r) + (v-339)*r]);
+    polygon(jambs[0],[front[0],back[0],back[3],front[3]]);
+    polygon(jambs[1],[front[1],back[1],back[2],front[2]]);
+    polygon(jambs[2],[front[0],front[1],back[1],back[0]]);
+    polygon(jambs[3],[front[2],front[3],back[3],back[2]]);
+  }
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = byId('motion');
+  const period = 8000;
+  // Start with the sun behind the pine so the first lean reveals it.
+  let elapsed = reduced.matches ? period * .88 : period * .77;
+  let previous, frame, playing;
+  function render() {
+    const angle = elapsed * 2 * Math.PI / period;
+    // Slow the sideways motion near center so the rise and dip read clearly.
+    const swing = Math.sin(angle);
+    draw(swing*(.48+.52*swing*swing), Math.cos(angle));
+  }
+  function animate(now) {
+    if (previous !== undefined) elapsed = (elapsed + Math.min(100,now-previous)) % period;
+    previous = now;
+    render();
+    frame = requestAnimationFrame(animate);
+  }
+  function schedule() {
+    cancelAnimationFrame(frame);
+    previous = undefined;
+    if (playing && !document.hidden) frame = requestAnimationFrame(animate);
+  }
+  function play(enabled) {
+    playing = enabled;
+    document.body.classList.toggle('paused',!enabled);
+    const name = enabled ? 'Pause animation' : 'Play animation';
+    motion.setAttribute('aria-label',name);
+    motion.title = name + ' (Space)';
+    schedule();
+  }
+  async function fullscreen() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (document.fullscreenEnabled) await document.documentElement.requestFullscreen();
+    } catch { /* Fullscreen may be disabled by an embedded viewer. */ }
+  }
+  motion.addEventListener('click',() => play(!playing));
+  document.addEventListener('visibilitychange',schedule);
+  document.addEventListener('dblclick',e => { if (!e.target.closest('button')) fullscreen(); });
+  document.addEventListener('keydown',e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); play(!playing); }
+    if (e.key === 'f' || e.key === 'F') fullscreen();
+  });
+  reduced.addEventListener('change',() => play(!reduced.matches));
+  render();
+  play(!reduced.matches);
+})();
+</script>
 </body>
 </html>
